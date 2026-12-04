@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parkour lab log · Jiale Guo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <span class="brand">PARKOUR LAB</span>
+    <a href="#videos">视频</a>
+    <a href="#gate">闸</a>
+    <a href="#plot">hurdle × gap</a>
+    <a href="#runs">每一行</a>
+    <a href="#arch">flatten-hold</a>
+    <a href="https://github.com/emotreeW/parkour-lab">GitHub</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Isaac Gym · Unitree A1 · Cheng stack</p>
+    <h1>从 fusion 到 flatten-hold，<br>二十多行学生都停在同一道闸上。</h1>
+    <p class="sub">
+      Jiale Guo · 华中科技大学机械科学与工程学院。
+      教师是冻住的 <code>000-00</code>。学生 DAgger 5000 轮。
+      闸只看 hurdle 和 gap 的 <code>mxd_mean</code>（路标数 / 7，256 env，published-capture）。
+    </p>
+    <div class="meta">
+      <span class="chip">对照学生 009-00 flatten-hold</span>
+      <span class="chip">CCC 2027 四行负结果</span>
+      <span class="chip">leftover concat 不当方法</span>
+      <span class="chip">021 contact-MoE 在训</span>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section id="videos">
+    <h2>仿真画面</h2>
+    <p class="lead">本地评测视频，不是真机。左：冻教师 <code>000-00</code> checkpoint 0。右：深度学生 <code>001-00</code> checkpoint 4800。flatten-hold 对照是后来的 <code>009-00</code>，这两条视频比它早。</p>
+    <div class="videos">
+      <div class="vid">
+        <video src="assets/videos/teacher.mp4" autoplay muted loop playsinline controls></video>
+        <div class="cap"><b>教师 000-00</b> · scandots PPO · ckpt 0</div>
+      </div>
+      <div class="vid">
+        <video src="assets/videos/student.mp4" autoplay muted loop playsinline controls></video>
+        <div class="cap"><b>学生 001-00</b> · 前视深度 concat · ckpt 4800</div>
+      </div>
+    </div>
+    <div class="strip" aria-label="评测静帧">
+      <img src="assets/stills/t1.png" alt="teacher frame 1">
+      <img src="assets/stills/t2.png" alt="teacher frame 2">
+      <img src="assets/stills/t3.png" alt="teacher frame 3">
+      <img src="assets/stills/t4.png" alt="teacher frame 4">
+      <img src="assets/stills/t5.png" alt="teacher frame 5">
+      <img src="assets/stills/t6.png" alt="teacher frame 6">
+      <img src="assets/stills/s1.png" alt="student frame 1">
+      <img src="assets/stills/s2.png" alt="student frame 2">
+      <img src="assets/stills/s3.png" alt="student frame 3">
+      <img src="assets/stills/s4.png" alt="student frame 4">
+      <img src="assets/stills/s5.png" alt="student frame 5">
+      <img src="assets/stills/s6.png" alt="student frame 6">
+    </div>
+  </section>
+
+  <section id="gate">
+    <h2>闸怎么判</h2>
+    <div class="gate">
+      <b>accept</b> 当且仅当新行的 hurdle 与 gap 都高于<strong>同日配对</strong>对照。
+      打平不算增益。Cheng Table 2（hurdle 0.99±0.05，gap 0.96±0.14）是 phase-1 奖励消融，不是这道闸。
+      DAgger 奖励不是这道闸。
+    </div>
+  </section>
+
+  <section id="plot">
+    <h2>所有评过的行：hurdle 对 gap</h2>
+    <p class="lead">点一下时间线或图上的点，对照会画成虚线。009-00 靠近 Cheng Table 2。大多数改接法把 gap 拉下来。</p>
+    <div class="filters" id="filters"></div>
+    <div class="timeline" id="timeline"></div>
+    <div id="scatter"></div>
+  </section>
+
+  <section id="runs">
+    <h2>每一行问什么、跑了什么</h2>
+    <p class="lead">数字来自互传记录里检查核过的 jsonl。009-00 在不同同日配对里 gap 会差 0.008 量级，卡片里写的是那一场对照用的数。</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="arch">
+    <h2>flatten-hold 学生</h2>
+    <p class="lead">Cheng §4.1：深度 CNN 约 10 Hz，actor 50 Hz，None-tick 拷贝上次 z 和 yaw。CCC 稿只冻 extra-32、4×6 pool、GRU-step 三处；012–019 和 heatmap 020 不进那篇。</p>
+    <figure class="arch">
+      <img src="assets/figures/fig2_pipeline.png" alt="flatten-hold architecture">
+      <figcaption class="cap">Figure 2 · flatten-hold 学生，Hz 写在框上。深度图是示意，不是 D435。</figcaption>
+    </figure>
+    <figure class="arch">
+      <img src="assets/figures/fig3_results.png" alt="dual gate bar chart">
+      <figcaption class="cap">Figure 3 · CCC 三处改接法的双门。阴影青绿是对照，珊瑚是改过的行。</figcaption>
+    </figure>
+    <figure class="arch">
+      <img src="assets/figures/fig1_teaser.png" alt="teaser mosaic">
+      <figcaption class="cap">Figure 1 · 教师跨栏 / 过沟，以及 001-00 学生。仿真帧。</figcaption>
+    </figure>
+  </section>
+
+  <footer>
+    数字以 AutoDL 评测 jsonl 为准，经四足检查核过。
+    视频是仿真。021-00 还在训，没有 mxd。
+    Cheng, Shi, Agarwal, Pathak, Extreme Parkour, ICRA 2024.
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
