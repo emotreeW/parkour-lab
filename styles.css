@@ -38,13 +38,18 @@ h2 { scroll-margin-top: 1.2rem; }
   margin: 0.4rem auto 0.4rem;
   padding: 0 1rem;
 }
-.where img {
+.where img, .arch img {
   width: 100%;
   height: auto;
   display: block;
   border: 1px solid #bbb;
   border-radius: 10px;
   background: #fff;
+}
+.arch {
+  max-width: 1000px;
+  margin: 0.2rem auto 1.1rem;
+  padding: 0;
 }
 .jump {
   max-width: 1000px;

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img">
+  <title>Mark 1: how held z enters the actor</title>
+  <style>
+    .t { font-family: "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .box { fill: #f6f6f6; stroke: #363636; stroke-width: 1.4; }
+    .hot { fill: #e8f0fa; stroke: #1d4e89; stroke-width: 1.8; }
+    .ttl { font-size: 13px; font-weight: 700; fill: #222; }
+    .sub { font-size: 11px; fill: #555; }
+    .tiny { font-size: 10px; fill: #666; }
+    .arr { stroke: #363636; stroke-width: 1.5; fill: none; marker-end: url(#af); }
+    .arr1 { stroke: #1d4e89; stroke-width: 1.8; fill: none; marker-end: url(#af1); }
+  </style>
+  <defs>
+    <marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#363636"/></marker>
+    <marker id="af1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4e89"/></marker>
+  </defs>
+  <text x="500" y="26" text-anchor="middle" class="t ttl" font-size="15">Mark 1 · the edge from held z into the 50 Hz actor</text>
+  <text x="500" y="46" text-anchor="middle" class="t tiny">Gray is Cheng §4.1. Blue is the only wire this family changed. Run ids as logged.</text>
+
+  <rect class="box" x="20" y="68" width="120" height="70" rx="6"/>
+  <text x="80" y="96" text-anchor="middle" class="t ttl">Depth</text>
+  <text x="80" y="114" text-anchor="middle" class="t sub">10 Hz · 58×87</text>
+  <rect class="box" x="168" y="68" width="120" height="70" rx="6"/>
+  <text x="228" y="96" text-anchor="middle" class="t ttl">CNN</text>
+  <text x="228" y="114" text-anchor="middle" class="t sub">z_cnn ∈ R³²</text>
+  <rect class="box" x="316" y="68" width="140" height="70" rx="6"/>
+  <text x="386" y="96" text-anchor="middle" class="t ttl">mix + GRU</text>
+  <text x="386" y="114" text-anchor="middle" class="t sub">z ∈ R³²</text>
+  <rect class="hot" x="484" y="68" width="120" height="70" rx="6"/>
+  <text x="544" y="96" text-anchor="middle" class="t ttl">Hold z</text>
+  <text x="544" y="114" text-anchor="middle" class="t sub">None-ticks copy</text>
+  <rect class="hot" x="632" y="68" width="150" height="70" rx="6"/>
+  <text x="707" y="92" text-anchor="middle" class="t ttl">Actor</text>
+  <text x="707" y="110" text-anchor="middle" class="t sub">50 Hz</text>
+  <text x="707" y="126" text-anchor="middle" class="t tiny">this edge only</text>
+  <rect class="box" x="810" y="68" width="100" height="70" rx="6"/>
+  <text x="860" y="100" text-anchor="middle" class="t ttl">a_t</text>
+  <text x="860" y="118" text-anchor="middle" class="t sub">12 joints</text>
+  <path class="arr" d="M 140 103 L 166 103"/>
+  <path class="arr" d="M 288 103 L 314 103"/>
+  <path class="arr" d="M 456 103 L 482 103"/>
+  <path class="arr1" d="M 604 103 L 630 103"/>
+  <path class="arr" d="M 782 103 L 808 103"/>
+  <circle cx="618" cy="103" r="11" fill="#1d4e89"/>
+  <text x="618" y="107" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">1</text>
+
+  <rect class="box" x="20" y="168" width="120" height="52" rx="6"/>
+  <text x="80" y="190" text-anchor="middle" class="t ttl">p · 53</text>
+  <text x="80" y="206" text-anchor="middle" class="t tiny">joints, IMU, contact</text>
+  <path class="arr" d="M 140 194 C 380 194, 500 160, 632 130"/>
+
+  <text x="500" y="248" text-anchor="middle" class="t ttl">Five wirings on that blue edge</text>
+
+  <rect class="hot" x="20" y="268" width="184" height="88" rx="6"/>
+  <text x="112" y="294" text-anchor="middle" class="t ttl">001-00 concat</text>
+  <text x="112" y="312" text-anchor="middle" class="t sub">Cheng default</text>
+  <text x="112" y="328" text-anchor="middle" class="t tiny">cat(p, z, pred9, hist)</text>
+  <text x="112" y="344" text-anchor="middle" class="t tiny">Linear 114</text>
+
+  <rect class="hot" x="216" y="268" width="184" height="88" rx="6"/>
+  <text x="308" y="294" text-anchor="middle" class="t ttl">002-00 film_prop</text>
+  <text x="308" y="312" text-anchor="middle" class="t sub">z → γ, β on joint MLP</text>
+  <text x="308" y="328" text-anchor="middle" class="t tiny">do not also concat z</text>
+  <text x="308" y="344" text-anchor="middle" class="t tiny">reverse of REAL</text>
+
+  <rect class="hot" x="412" y="268" width="184" height="88" rx="6"/>
+  <text x="504" y="294" text-anchor="middle" class="t ttl">film_vis</text>
+  <text x="504" y="312" text-anchor="middle" class="t sub">p → γ, β on visual</text>
+  <text x="504" y="328" text-anchor="middle" class="t tiny">still concat z</text>
+  <text x="504" y="344" text-anchor="middle" class="t tiny">closer REAL analogue</text>
+
+  <rect class="hot" x="608" y="268" width="184" height="88" rx="6"/>
+  <text x="700" y="294" text-anchor="middle" class="t ttl">film_cat</text>
+  <text x="700" y="312" text-anchor="middle" class="t sub">concat z and FiLM</text>
+  <text x="700" y="328" text-anchor="middle" class="t tiny">first hidden layer</text>
+  <text x="700" y="344" text-anchor="middle" class="t tiny">z stays in the actor</text>
+
+  <rect class="hot" x="804" y="268" width="176" height="88" rx="6"/>
+  <text x="892" y="294" text-anchor="middle" class="t ttl">hyper_last</text>
+  <text x="892" y="312" text-anchor="middle" class="t sub">z writes last W</text>
+  <text x="892" y="328" text-anchor="middle" class="t tiny">last actor Linear</text>
+  <text x="892" y="344" text-anchor="middle" class="t tiny">12-d joint commands</text>
+
+  <text x="500" y="390" text-anchor="middle" class="t tiny">003–005 were not separate exptid folders. Those three fusion rows were logged as film_vis / film_cat / hyper_last.</text>
+
+  <text x="40" y="430" class="t ttl">What closed</text>
+  <text x="40" y="452" class="t sub">Teacher 000-00 mixed 0.984, concat 001-00 mixed 0.802. The 0.18 is not this edge.</text>
+  <text x="40" y="472" class="t sub">002-00 film_prop mixed 0.797. hyper_last worse on every terrain. film_vis mixed still ~0.80.</text>
+  <text x="40" y="492" class="t sub">A method “FiLM instead of concat” on this student does not have a number. Closed 26 Nov.</text>
+  <text x="40" y="530" class="t tiny">Actor still gets current proprioception in every row. Frozen teacher 000-00. Same DAgger 5000.</text>
+</svg>

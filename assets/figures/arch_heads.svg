@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img">
+  <title>Mark 5: heatmap head or contact last-layer MoE</title>
+  <style>
+    .t { font-family: "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .box { fill: #f6f6f6; stroke: #363636; stroke-width: 1.4; }
+    .hot { fill: #f3eaf8; stroke: #5c2d91; stroke-width: 1.8; }
+    .ttl { font-size: 13px; font-weight: 700; fill: #222; }
+    .sub { font-size: 11px; fill: #555; }
+    .tiny { font-size: 10px; fill: #666; }
+    .arr { stroke: #363636; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .arrp { stroke: #5c2d91; stroke-width: 1.7; fill: none; marker-end: url(#ahp); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#363636"/></marker>
+    <marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c2d91"/></marker>
+  </defs>
+  <text x="500" y="26" text-anchor="middle" class="t ttl" font-size="15">Mark 5 · extra head on the CNN, or five experts on the last actor layer</text>
+  <text x="500" y="46" text-anchor="middle" class="t tiny">Purple is the only new wire. 021 has no hurdle/gap mxd. This figure does not invent one.</text>
+
+  <rect class="box" x="20" y="68" width="120" height="70" rx="6"/>
+  <text x="80" y="96" text-anchor="middle" class="t ttl">Depth</text>
+  <text x="80" y="114" text-anchor="middle" class="t sub">10 Hz</text>
+  <rect class="hot" x="168" y="68" width="150" height="70" rx="6"/>
+  <text x="243" y="96" text-anchor="middle" class="t ttl">CNN</text>
+  <text x="243" y="114" text-anchor="middle" class="t tiny">shared with CE head</text>
+  <rect class="box" x="346" y="68" width="140" height="70" rx="6"/>
+  <text x="416" y="96" text-anchor="middle" class="t ttl">mix + GRU</text>
+  <text x="416" y="114" text-anchor="middle" class="t sub">hold z</text>
+  <rect class="hot" x="514" y="68" width="220" height="70" rx="6"/>
+  <text x="624" y="92" text-anchor="middle" class="t ttl">Actor backbone</text>
+  <text x="624" y="110" text-anchor="middle" class="t sub">Linear 114 · 50 Hz</text>
+  <text x="624" y="126" text-anchor="middle" class="t tiny">021 splits the last layer</text>
+  <rect class="box" x="762" y="68" width="90" height="70" rx="6"/>
+  <text x="807" y="108" text-anchor="middle" class="t ttl">a_t</text>
+  <path class="arr" d="M 140 103 L 166 103"/>
+  <path class="arr" d="M 318 103 L 344 103"/>
+  <path class="arr" d="M 486 103 L 512 103"/>
+  <path class="arr" d="M 734 103 L 760 103"/>
+  <circle cx="860" cy="78" r="11" fill="#5c2d91"/>
+  <text x="860" y="82" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">5</text>
+
+  <rect class="hot" x="168" y="168" width="280" height="88" rx="6"/>
+  <text x="184" y="196" class="t ttl">020-00 aux CE head</text>
+  <text x="184" y="214" class="t sub">traversability map, cross-entropy</text>
+  <text x="184" y="230" class="t sub">map is not an actor input. Width 114.</text>
+  <text x="184" y="246" class="t tiny">same-day 009-00 hurdle 0.972 / gap 0.921</text>
+  <path class="arrp" d="M 243 138 L 243 166"/>
+
+  <rect class="hot" x="468" y="168" width="280" height="88" rx="6"/>
+  <text x="484" y="196" class="t ttl">020-01 a_map into obs</text>
+  <text x="484" y="214" class="t sub">a = backbone + a_map</text>
+  <text x="484" y="230" class="t sub">scan width 2925. Actor consumes the map.</text>
+  <text x="484" y="246" class="t tiny">both gates drop ~0.2</text>
+  <path class="arrp" d="M 624 138 C 624 150, 608 160, 608 166"/>
+
+  <rect class="hot" x="20" y="278" width="960" height="130" rx="6"/>
+  <text x="40" y="306" class="t ttl">021 contact-mode MoE — lock text only</text>
+  <text x="40" y="326" class="t sub">Four foot-contact bits already in Cheng proprioception (FL, FR, RL, RR after reindex) index five last-layer experts.</text>
+  <text x="40" y="344" class="t sub">LUT: flight, hind, front, diagonal, quad. Three-foot → quad. Laterals → diagonal.</text>
+  <text x="40" y="362" class="t sub">021-00-flatten_sameday: same-day flatten-hold DAgger, no --contact_moe, Linear 114. Running.</text>
+  <text x="40" y="380" class="t sub">021-01-contact_moe: copy teacher last layer into five E_i, then DAgger. Not started. No mxd.</text>
+  <text x="40" y="396" class="t tiny">Do not overwrite 009-00. Not in the CCC freeze. New identity auto-REJECTS another Cheng last-layer lock.</text>
+
+  <text x="40" y="440" class="t ttl">What closed</text>
+  <text x="40" y="462" class="t sub">020-00: unused head, hurdle tie, gap −0.136. A map the policy never reads still hurts the shared CNN.</text>
+  <text x="40" y="480" class="t sub">020-01: feeding the map in is worse than ignoring it. Heatmap closed.</text>
+  <text x="40" y="498" class="t sub">021: no eval jsonl yet. This page does not draw a number that does not exist.</text>
+</svg>

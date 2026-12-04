@@ -12,89 +12,35 @@
   <a href="index.html">Cheng student</a>
   <a href="fusion.html">1 fusion</a>
   <a href="scandots.html" class="on">2 scandots</a>
+  <a href="index.html#q3">3 encoder</a>
   <a href="leftover.html">4 leftover</a>
   <a href="heads.html">5 heatmap / MoE</a>
 </nav>
 
 <section class="hero">
   <h1 class="publication-title">The 0.18 is not missing<br>current scandots height</h1>
-  <div class="venue">mark 2 · runs 006-00, 007 · privileged, not deployable</div>
+  <div class="venue">mark 2 · 006-00, 007 · privileged, not deployable</div>
 </section>
 
 <section>
   <p class="takeaway">
     If the student were only blind to geometry that scandots see, giving it the
     teacher’s 32-d scandots code should lift hurdle toward 0.997.
-    <code>006-00</code> does the opposite: hurdle falls from 0.783 to 0.467.
-    The leftover 0.18 is not “the CNN cannot see the box.”
-    A real robot has no <code>measured_heights</code>, so this row is locating, not a method.
+    <code>006-00</code> does the opposite: hurdle 0.467.
   </p>
+  <figure class="arch">
+    <img src="assets/figures/arch_scandots.svg" alt="Architecture: 006-00 teacher scandots code into the student actor, skipping CNN z. 007 rewrites the linvel slot on frozen 001-00 then DAgger.">
+  </figure>
   <p>
     Red dashed arrow on
-    <a href="index.html">the figure</a>:
-    skip the CNN and feed <code>infer_scandots_latent</code> into the actor.
+    <a href="index.html">the figure</a>.
     Heading still comes from the depth yaw head.
-    Teacher <code>000-00</code> stays frozen. Same DAgger 5000.
-  </p>
-  <table>
-    <thead>
-      <tr><th></th><th>mixed</th><th>hurdle</th><th>gap</th><th>step</th><th>ramps</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>teacher 000-00</td><td class="n">0.984</td><td class="n">0.997</td><td class="n">0.964</td><td class="n">0.998</td><td class="n">0.995</td></tr>
-      <tr><td>001-00 concat</td><td class="n">0.802</td><td class="n">0.783</td><td class="n">0.788</td><td class="n">0.976</td><td class="n">0.859</td></tr>
-      <tr><td>006-00 scandots code → actor</td><td class="n">0.861</td><td class="n">0.467</td><td class="n">0.791</td><td class="n">0.986</td><td class="n">0.976</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section>
-  <h2>What the failures still say</h2>
-  <p>
-    The five terrains do not move together.
-    Ramps jump to 0.976, almost the teacher.
-    Gap does not move (0.788 → 0.791).
-    Hurdle collapses.
-    Mixed only gains 0.06 of the 0.18.
-    A single “better terrain code” does not exist on this table.
-  </p>
-  <p>
-    The teacher uses that same 32-d code and records hurdle 0.997.
-    The code can represent the hurdle.
-    DAgger with that code in the <em>student</em> actor is what fails.
-    Privileged current height under the body is not the missing ingredient
-    for the student’s hurdle.
-    If the story had been “the GRU must remember the box after it leaves the camera,”
-    giving live scandots at the feet should not have wrecked hurdle.
-    It did. That story is the wrong next lock.
-  </p>
-  <p>
-    This is not Agarwal’s freeze-<code>π</code> reconstruction, and it is not
-    Cheng §3.3 (convnet-GRU on depth, no scandots at deploy).
-    006 answers a locating question in sim with a vector the deployed student never has.
-  </p>
-</section>
-
-<section>
-  <h2>007 · linvel slot, then DAgger</h2>
-  <p>
-    Separate row, still not a method.
-    Freeze <code>001-00</code>, rewrite the linear-velocity slot, then DAgger 5000.
-    Frozen mixed: ground-truth 0.781 / estimator 0.822 / zeros 0.737.
-    After DAgger: mixed 0.804, hurdle 0.690, step 0.928, gap 0.813, ramps 0.785.
-  </p>
-  <p>
-    Eval-time slot binding and train-time DAgger are not the same column.
-    The estimator looking better than ground truth at freeze (+0.041 mixed)
-    did not survive DAgger: hurdle fell to 0.690.
-    Do not propose “swap this obs slot, then distill” as the next paper
-    on the strength of a freeze-eval table.
+    A real robot has no <code>measured_heights</code>.
   </p>
 </section>
 
 <footer>
-  006 table: 26–27 Nov notes, critic-checked <code>model_last.pt</code>.
-  007 DAgger five-terrain row: 27 Nov note. Gap for 007 is in that note.
+  006: 26–27 Nov notes, critic-checked model_last.pt. 007 DAgger: 27 Nov note.
 </footer>
 </body>
 </html>

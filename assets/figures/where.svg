@@ -31,7 +31,7 @@
 
   <!-- dashed 006 -->
   <path class="arr-d" stroke="#9b2c2c" d="M 228 100 C 520 100, 720 100, 755 168"/>
-  <a href="#q2">
+  <a href="scandots.html">
     <circle cx="560" cy="88" r="12" fill="#9b2c2c"/>
     <text x="560" y="93" text-anchor="middle" class="t" fill="#fff" font-size="12" font-weight="700">2</text>
   </a>
@@ -41,7 +41,7 @@
   <!-- encoder band -->
   <rect class="enc" x="158" y="148" width="500" height="132" rx="10"/>
   <text x="198" y="168" class="t tiny" fill="#2f6b3a" font-weight="700">encoder · 10 Hz</text>
-  <a href="#q3">
+  <a href="index.html#q3">
     <circle cx="176" cy="158" r="12" fill="#2f6b3a"/>
     <text x="176" y="163" text-anchor="middle" class="t" fill="#fff" font-size="12" font-weight="700">3</text>
   </a>
@@ -78,11 +78,11 @@
   <text x="762" y="222" text-anchor="middle" class="t sub">50 Hz · Linear 114</text>
   <text x="762" y="238" text-anchor="middle" class="t tiny">53 + 32 + 9 + 20</text>
   <text x="762" y="252" text-anchor="middle" class="t tiny">1: how z enters · 5: last layer</text>
-  <a href="#q1">
+  <a href="fusion.html">
     <circle cx="670" cy="205" r="12" fill="#1d4e89"/>
     <text x="670" y="210" text-anchor="middle" class="t" fill="#fff" font-size="12" font-weight="700">1</text>
   </a>
-  <a href="#q5">
+  <a href="heads.html">
     <circle cx="854" cy="168" r="12" fill="#5c2d91"/>
     <text x="854" y="173" text-anchor="middle" class="t" fill="#fff" font-size="12" font-weight="700">5</text>
   </a>
@@ -112,7 +112,7 @@
   <rect class="box" x="338" y="330" width="148" height="64" rx="6"/>
   <text x="412" y="356" text-anchor="middle" class="t ttl">Estimator</text>
   <text x="412" y="374" text-anchor="middle" class="t tiny">pred9 · actor 9-slot</text>
-  <a href="#q4">
+  <a href="leftover.html">
     <circle cx="330" cy="348" r="12" fill="#8a5a12"/>
     <text x="330" y="353" text-anchor="middle" class="t" fill="#fff" font-size="12" font-weight="700">4</text>
   </a>
@@ -123,27 +123,27 @@
 
   <!-- legend -->
   <line x1="28" y1="430" x2="972" y2="430" stroke="#dbdbdb"/>
-  <a href="#q1">
+  <a href="fusion.html">
     <circle cx="40" cy="456" r="10" fill="#1d4e89"/>
     <text x="40" y="460" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">1</text>
-    <text x="58" y="460" class="t lab">001 / FiLM / hyper — how z enters the actor (concat, scale-shift, or last-layer W).</text>
+    <text x="58" y="460" class="t lab">001-00 concat, 002-00 film_prop, film_vis, film_cat, hyper_last — how z enters the actor.</text>
   </a>
-  <a href="#q2">
+  <a href="scandots.html">
     <circle cx="40" cy="484" r="10" fill="#9b2c2c"/>
     <text x="40" y="488" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">2</text>
-    <text x="58" y="488" class="t lab">006 — visual source. Actor gets teacher scandots 32, not CNN z. Privileged height.</text>
+    <text x="58" y="488" class="t lab">006-00 scandots code → actor. 007 freeze 001-00 linvel slot, then DAgger.</text>
   </a>
-  <a href="#q3">
+  <a href="index.html#q3">
     <circle cx="40" cy="512" r="10" fill="#2f6b3a"/>
     <text x="40" y="516" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">3</text>
-    <text x="58" y="516" class="t lab">008–011 — one encoder edge: current CNN slot, Flatten vs 4×6, hold vs GRU-step.</text>
+    <text x="58" y="516" class="t lab">008 extra-32, 009 Flatten vs 4×6, 010 GRU-step, 011 capture-mix.</text>
   </a>
-  <a href="#q4">
+  <a href="leftover.html">
     <circle cx="40" cy="540" r="10" fill="#8a5a12"/>
     <text x="40" y="544" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">4</text>
     <text x="58" y="544" class="t lab">012–019 — leftover concat of detached z / pred9 into Estimator or mix. Not a method.</text>
   </a>
-  <a href="#q5">
+  <a href="heads.html">
     <circle cx="40" cy="568" r="10" fill="#5c2d91"/>
     <text x="40" y="572" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">5</text>
     <text x="58" y="572" class="t lab">020 heatmap head / 021 contact MoE on the last actor layer. 021 still training.</text>

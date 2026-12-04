@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img">
+  <title>Mark 4: leftover concat into Estimator or mix</title>
+  <style>
+    .t { font-family: "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .box { fill: #f6f6f6; stroke: #363636; stroke-width: 1.4; }
+    .hot { fill: #f7f0e4; stroke: #8a5a12; stroke-width: 1.8; }
+    .ttl { font-size: 13px; font-weight: 700; fill: #222; }
+    .sub { font-size: 11px; fill: #555; }
+    .tiny { font-size: 10px; fill: #666; }
+    .arr { stroke: #363636; stroke-width: 1.5; fill: none; marker-end: url(#al); }
+    .arrb { stroke: #8a5a12; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; marker-end: url(#alb); }
+  </style>
+  <defs>
+    <marker id="al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#363636"/></marker>
+    <marker id="alb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8a5a12"/></marker>
+  </defs>
+  <text x="500" y="26" text-anchor="middle" class="t ttl" font-size="15">Mark 4 · already-computed tensors, detached, into Estimator or mix</text>
+  <text x="500" y="46" text-anchor="middle" class="t tiny">Actor Linear stays 114. Same claim as mark 1, different slot. Not a method versus 009-00.</text>
+
+  <rect class="box" x="20" y="64" width="110" height="64" rx="6"/>
+  <text x="75" y="90" text-anchor="middle" class="t ttl">CNN z</text>
+  <text x="75" y="108" text-anchor="middle" class="t tiny">held, delayed</text>
+  <rect class="hot" x="160" y="64" width="200" height="64" rx="6"/>
+  <text x="260" y="90" text-anchor="middle" class="t ttl">mix + GRU</text>
+  <text x="260" y="108" text-anchor="middle" class="t tiny">016 mix←pred9 · 019 mix←z</text>
+  <rect class="box" x="390" y="64" width="110" height="64" rx="6"/>
+  <text x="445" y="90" text-anchor="middle" class="t ttl">Hold z</text>
+  <rect class="box" x="530" y="64" width="150" height="64" rx="6"/>
+  <text x="605" y="90" text-anchor="middle" class="t ttl">Actor 114</text>
+  <text x="605" y="108" text-anchor="middle" class="t tiny">width not grown</text>
+  <rect class="box" x="710" y="64" width="90" height="64" rx="6"/>
+  <text x="755" y="100" text-anchor="middle" class="t ttl">a_t</text>
+  <path class="arr" d="M 130 96 L 158 96"/>
+  <path class="arr" d="M 360 96 L 388 96"/>
+  <path class="arr" d="M 500 96 L 528 96"/>
+  <path class="arr" d="M 680 96 L 708 96"/>
+
+  <rect class="box" x="20" y="160" width="110" height="64" rx="6"/>
+  <text x="75" y="186" text-anchor="middle" class="t ttl">p · 53</text>
+  <text x="75" y="204" text-anchor="middle" class="t tiny">012 reads only this</text>
+  <rect class="hot" x="160" y="160" width="200" height="64" rx="6"/>
+  <text x="260" y="186" text-anchor="middle" class="t ttl">Estimator</text>
+  <text x="260" y="204" text-anchor="middle" class="t tiny">pred9 · actor 9-slot</text>
+  <circle cx="150" cy="192" r="11" fill="#8a5a12"/>
+  <text x="150" y="196" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">4</text>
+  <path class="arr" d="M 130 192 L 158 192"/>
+  <path class="arrb" d="M 75 128 L 75 158"/>
+  <path class="arrb" d="M 445 128 L 445 170 C 445 192, 370 192, 360 192"/>
+  <path class="arr" d="M 360 192 C 480 192, 540 150, 530 120"/>
+  <text x="380" y="150" class="t tiny" fill="#8a5a12">held z → Estimator (013)</text>
+  <text x="370" y="230" class="t tiny" fill="#8a5a12">pred9 → actor 9-slot (014) or back into Estimator (018)</text>
+
+  <rect class="hot" x="20" y="256" width="228" height="86" rx="6"/>
+  <text x="36" y="280" class="t ttl">012-00 proprio Estimator</text>
+  <text x="36" y="298" class="t sub">width 53. No visual z.</text>
+  <text x="36" y="314" class="t tiny">leftover baseline, not 009-00</text>
+  <text x="36" y="330" class="t tiny">hurdle 0.849 · gap 0.882</text>
+
+  <rect class="hot" x="260" y="256" width="228" height="86" rx="6"/>
+  <text x="276" y="280" class="t ttl">013-00 Estimator ← z</text>
+  <text x="276" y="298" class="t sub">width 85. Held delayed z.</text>
+  <text x="276" y="314" class="t tiny">vs 012, both leftover gates up</text>
+  <text x="276" y="330" class="t tiny">hurdle 0.933 · gap 0.904</text>
+
+  <rect class="hot" x="500" y="256" width="228" height="86" rx="6"/>
+  <text x="516" y="280" class="t ttl">016-00 mix ← pred9</text>
+  <text x="516" y="298" class="t sub">combination 94.</text>
+  <text x="516" y="314" class="t tiny">vs 013, both gates small keep</text>
+  <text x="516" y="330" class="t tiny">not a method vs 009-00</text>
+
+  <rect class="hot" x="740" y="256" width="240" height="86" rx="6"/>
+  <text x="756" y="280" class="t ttl">014 015 017 018 019</text>
+  <text x="756" y="298" class="t sub">third leftover tensor, or yaw.</text>
+  <text x="756" y="314" class="t tiny">each fails at least one leftover gate</text>
+  <text x="756" y="330" class="t tiny">014/018 hurdle-up gap-down</text>
+
+  <text x="40" y="372" class="t ttl">Wires, not a numbered list of days</text>
+  <text x="40" y="394" class="t sub">014-00 teacher 9-slot ← last pred9. 015-00 Estimator yaw channels written 0.</text>
+  <text x="40" y="412" class="t sub">017-00 mix yaw ← predicted yaw. 018-00 Estimator ← pred9 on top of 016.</text>
+  <text x="40" y="430" class="t sub">019-00 mix ← GRU z (combination 126). Gap up, hurdle down.</text>
+  <text x="40" y="456" class="t ttl">What closed</text>
+  <text x="40" y="478" class="t sub">Estimator can use held z versus proprio-only. That is a locating fact about pred9.</text>
+  <text x="40" y="496" class="t sub">Mark 1 already closed “put already-computed z into an existing slot.”</text>
+  <text x="40" y="514" class="t sub">015 / 017: putting yaw into Cheng’s zeroed mix 6:8 drops gap 0.15–0.23.</text>
+  <text x="40" y="548" class="t tiny">Gate on this page is leftover-vs-leftover (012 then 013 then 016). CCC freeze does not include 012–019.</text>
+</svg>

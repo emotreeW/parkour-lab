@@ -13,6 +13,7 @@
   <a href="index.html" class="on">Cheng student</a>
   <a href="fusion.html">1 fusion</a>
   <a href="scandots.html">2 scandots</a>
+  <a href="index.html#q3">3 encoder</a>
   <a href="leftover.html">4 leftover</a>
   <a href="heads.html">5 heatmap / MoE</a>
 </nav>
@@ -82,38 +83,14 @@
 </section>
 
 <section id="q3">
-  <h2>3 · One encoder edge of flatten-hold</h2>
+  <h2>3 · Encoder band · 008–011</h2>
   <p>
-    Green band: CNN, mix+GRU, hold.
-    Control is <code>009-00</code> (hurdle 0.967, gap 0.932–0.940).
-    Each row changes one edge already in Cheng §4.1 or in Zhuang’s 50&nbsp;Hz GRU.
+    Green band on the figure above. Control student is flatten-hold <code>009-00</code>.
+    Each box in the figure below is one edge already in Cheng §4.1, or Zhuang’s 50&nbsp;Hz GRU as GRU-step.
   </p>
-  <ul>
-    <li><b>extra-32</b> — CNN already ran on the current slot <code>[:, -1]</code>. Concatenate that unused 32 into the actor (114→146). Control is a same-width delayed sibling, not 009-00.</li>
-    <li><b>4×6 pool</b> — replace Flatten 62400 with AdaptiveAvgPool (4,6). Bins are uneven on purpose. Control is same-day 009-00.</li>
-    <li><b>GRU-step</b> — step the encoder GRU on None-ticks; yaw still held. Control is same-day hold.</li>
-  </ul>
-  <table>
-    <thead>
-      <tr><th></th><th>hurdle</th><th>gap</th><th>Δh</th><th>Δg</th><th>gate</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>008-00 delayed extra-32</td><td class="n">0.779</td><td class="n">0.826</td><td class="n">—</td><td class="n">—</td><td>control</td></tr>
-      <tr><td>008-01 current extra-32</td><td class="n">0.892</td><td class="n">0.817</td><td class="n up">+0.113</td><td class="n tie">−0.009</td><td>fail (gap tie)</td></tr>
-      <tr><td>009-00 flatten-hold (vs 4×6)</td><td class="n">0.967</td><td class="n">0.940</td><td class="n">—</td><td class="n">—</td><td>control</td></tr>
-      <tr><td>009-01 4×6 pool</td><td class="n">0.975</td><td class="n">0.675</td><td class="n tie">+0.008</td><td class="n dn">−0.265</td><td>fail</td></tr>
-      <tr><td>009-00 hold (vs GRU-step)</td><td class="n">0.967</td><td class="n">0.932</td><td class="n">—</td><td class="n">—</td><td>control</td></tr>
-      <tr><td>010-00 GRU-step</td><td class="n">0.965</td><td class="n">0.671</td><td class="n tie">−0.002</td><td class="n dn">−0.261</td><td>fail</td></tr>
-      <tr><td>009-00 (vs capture-mix)</td><td class="n">0.966</td><td class="n">0.920</td><td class="n">—</td><td class="n">—</td><td>control</td></tr>
-      <tr><td>011-00 capture-mix</td><td class="n">0.943</td><td class="n">0.850</td><td class="n dn">−0.023</td><td class="n dn">−0.070</td><td>fail</td></tr>
-    </tbody>
-  </table>
-  <p>
-    Current-frame 32 raises hurdle and ties on gap.
-    Pool and GRU-step drop gap by more than 0.26.
-    The CCC freeze is extra-32, 4×6, and GRU-step. capture-mix is on this table and not in that draft.
-    Hold is enough.
-  </p>
+  <figure class="arch">
+    <img src="assets/figures/arch_encoder.svg" alt="Encoder architecture: 008 extra-32 from the unused current depth slot, 009 Flatten versus 4×6 pool, 010 GRU-step on None-ticks, 011 capture-aligned proprio into mix.">
+  </figure>
 </section>
 
 <section>
@@ -121,7 +98,7 @@
   <ul>
     <li><a href="fusion.html">1 fusion</a> — the 0.18 is not how <code>z</code> enters the actor. concat mixed 0.802, film_prop 0.797, hyper_last worse on every terrain.</li>
     <li><a href="scandots.html">2 scandots</a> — the 0.18 is not missing current scandots. 006 hurdle 0.467. Privileged height. 007 DAgger after a frozen linvel swap: hurdle 0.690.</li>
-    <li><a href="#q3">3 encoder</a> — Cheng’s hold is enough. extra-32 ties gap. 4×6 and GRU-step drop gap by more than 0.26. CCC freeze. Table on this page.</li>
+    <li><a href="#q3">3 encoder</a> — Cheng’s hold is enough. extra-32 ties gap. 4×6 and GRU-step drop gap by more than 0.26. CCC freeze. Architecture on this page.</li>
     <li><a href="leftover.html">4 leftover</a> — Estimator can use held <code>z</code> versus proprio-only (013 vs 012). That is not a method versus <code>009-00</code>. Same claim as mark 1, different slot.</li>
     <li><a href="heads.html">5 heatmap / MoE</a> — unused CE head does not move the gate; feeding the map in drops both. 021 has no mxd.</li>
   </ul>

@@ -12,86 +12,35 @@
   <a href="index.html">Cheng student</a>
   <a href="fusion.html" class="on">1 fusion</a>
   <a href="scandots.html">2 scandots</a>
+  <a href="index.html#q3">3 encoder</a>
   <a href="leftover.html">4 leftover</a>
   <a href="heads.html">5 heatmap / MoE</a>
 </nav>
 
 <section class="hero">
   <h1 class="publication-title">The 0.18 is not how <code>z</code><br>enters the actor</h1>
-  <div class="venue">mark 1 · runs 001-00, film_prop, film_vis, film_cat, hyper_last · 26 Nov</div>
+  <div class="venue">mark 1 · 001-00, 002-00, film_vis, film_cat, hyper_last · 26 Nov</div>
 </section>
 
 <section>
   <p class="takeaway">
     Teacher mixed 0.984, concat student <code>001-00</code> mixed 0.802.
-    That 0.18 is about ten times larger than the gap between concat, FiLM, and hypernet.
-    Changing the fusion does not close it. A paper whose method is
-    “FiLM instead of concat” on this student does not have a number.
+    That 0.18 is about ten times the gap between concat, FiLM, and hypernet.
+    Changing this edge does not close it.
   </p>
+  <figure class="arch">
+    <img src="assets/figures/arch_fusion.svg" alt="Architecture of the hold-z to actor edge: 001-00 concat, 002-00 film_prop, film_vis, film_cat, hyper_last.">
+  </figure>
   <p>
-    This page is the blue mark on
-    <a href="index.html">the Cheng-student figure</a>:
-    the edge from held <code>z</code> into the 50&nbsp;Hz actor.
-    Cheng concatenates the 32-d GRU vector with the 53-d joint vector.
-    film_prop is vision FiLM on the joint MLP (the reverse of REAL, which
-    FiLMs CNN channels with proprioception).
-    film_vis is the closer REAL analogue: joints FiLM visual features,
-    and <code>z</code> is still concatenated.
-    hyper_last lets <code>z</code> write the last actor layer <code>W</code>.
-  </p>
-  <p>
-    Four students, same frozen teacher <code>000-00</code>, same DAgger 5000,
-    same five terrains. Run ids stay as logged.
-  </p>
-  <table>
-    <thead>
-      <tr><th></th><th>mixed</th><th>hurdle</th><th>gap</th><th>step</th><th>ramps</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>teacher 000-00</td><td class="n">0.984</td><td class="n">0.997</td><td class="n">0.964</td><td class="n">0.998</td><td class="n">0.995</td></tr>
-      <tr><td>001-00 concat</td><td class="n">0.802</td><td class="n">0.783</td><td class="n">0.788</td><td class="n">0.976</td><td class="n">0.859</td></tr>
-      <tr><td>film_prop</td><td class="n">0.797</td><td class="n">0.772</td><td class="n">0.783</td><td class="n">0.967</td><td class="n">0.758</td></tr>
-      <tr><td>film_vis</td><td class="n">0.806</td><td class="n">0.769</td><td class="n">0.877</td><td class="n">0.951</td><td class="n">0.808</td></tr>
-      <tr><td>film_cat</td><td class="n">0.776</td><td class="n">0.856</td><td class="n">0.869</td><td class="n">0.979</td><td class="n">0.796</td></tr>
-      <tr><td>hyper_last</td><td class="n">0.655</td><td class="n">0.707</td><td class="n">0.709</td><td class="n">0.953</td><td class="n">0.647</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section>
-  <h2>What the failures still say</h2>
-  <p>
-    Concat and film_prop are a tie on mixed, hurdle, step, and gap.
-    Vision modulating the joint MLP is not a better student than Cheng’s concat
-    on this stack. The 0.18 sits somewhere else.
-  </p>
-  <p>
-    film_prop drops ramps from 0.859 to 0.758.
-    film_cat still concatenates <code>z</code> and only recovers ramps to 0.796.
-    The ramps drop is not “we stopped concatenating <code>z</code>.”
-    Something in the FiLM path hurts the tilted course even when <code>z</code> stays in the actor.
-  </p>
-  <p>
-    film_vis moves gap (0.788 → 0.877, re-eval up to 0.91) and leaves mixed at 0.80.
-    One terrain moving is not a method, and mixed is the quantity that defined the 0.18.
-    Joints modulating visual features can change how the student crosses a gap
-    without fixing the overall student.
-  </p>
-  <p>
-    hyper_last is below concat on every terrain.
-    Letting <code>z</code> generate the last layer is a worse DAgger target
-    than concatenating those 32 numbers. The last-layer map from 32-d vision
-    to 12-d joint commands does not fit this teacher.
-  </p>
-  <p>
-    Closed 26&nbsp;Nov. Do not reopen concat / FiLM / hypernet as the next lock.
-    Later leftover concat (mark 4) is the same claim, moved to Estimator and mix.
+    Blue mark on
+    <a href="index.html">the Cheng-student figure</a>.
+    <code>002-00</code> is film_prop.
+    film_vis / film_cat / hyper_last were not separate <code>003-00</code>–<code>005-00</code> folders.
   </p>
 </section>
 
 <footer>
-  Numbers: 26 Nov note and critic-checked eval. Re-eval rows for concat / film_prop / film_vis
-  on gap and ramps are in that note. Mixed for those re-evals was not logged.
+  Numbers: 26 Nov note and critic-checked eval. Frozen teacher 000-00.
 </footer>
 </body>
 </html>

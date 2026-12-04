@@ -12,86 +12,36 @@
   <a href="index.html">Cheng student</a>
   <a href="fusion.html">1 fusion</a>
   <a href="scandots.html">2 scandots</a>
+  <a href="index.html#q3">3 encoder</a>
   <a href="leftover.html">4 leftover</a>
   <a href="heads.html" class="on">5 heatmap / MoE</a>
 </nav>
 
 <section class="hero">
   <h1 class="publication-title">An extra head that the actor<br>does not read does not move the gate</h1>
-  <div class="venue">mark 5 · runs 020-00, 020-01 · 021-00 training, no mxd</div>
+  <div class="venue">mark 5 · 020-00, 020-01 · 021-00 training, no mxd</div>
 </section>
 
 <section>
   <p class="takeaway">
     A traversability heatmap trained with cross-entropy, width still 114,
-    leaves hurdle tied with same-day <code>009-00</code> and drops gap 0.136.
-    Feeding that map into the observation
-    (<code>a = backbone + a_map</code>, scan width 2925)
-    drops both gates by about 0.2.
-    Auxiliary geometry is not a free student on this stack.
-    Using it as extra obs is worse than ignoring it.
+    leaves hurdle tied and drops gap 0.136.
+    Feeding that map into the observation drops both gates by about 0.2.
+    021 has no mxd. This page does not invent one.
   </p>
+  <figure class="arch">
+    <img src="assets/figures/arch_heads.svg" alt="Architecture: 020-00 unused CE head on the CNN, 020-01 a_map into actor obs, 021 five last-layer experts gated by foot contact.">
+  </figure>
   <p>
     Purple mark on
-    <a href="index.html">the figure</a>:
-    extra head on the encoder, or the last actor layer.
-    Control is same-day flatten-hold <code>009-00</code>.
-  </p>
-  <table>
-    <thead>
-      <tr><th></th><th>hurdle</th><th>gap</th><th>n_h</th><th>n_g</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>009-00 same-day (vs heatmap)</td><td class="n">0.972</td><td class="n">0.921</td><td class="n">284</td><td class="n">475</td></tr>
-      <tr><td>020-00 aux CE, map not in actor</td><td class="n">0.976</td><td class="n">0.785</td><td class="n">283</td><td class="n">555</td></tr>
-      <tr><td>020-01 a_map into obs</td><td class="n">0.784</td><td class="n">0.719</td><td class="n">266</td><td class="n">468</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section>
-  <h2>What the failures still say</h2>
-  <p>
-    020-00 keeps actor width 114. The CE head is extra training signal.
-    Hurdle 0.976 vs 0.972 is a tie.
-    Gap 0.785 vs 0.921 is the stop.
-    A map the policy never reads can still hurt the DAgger student
-    that has to share the CNN with that head.
-    Aux on this encoder is not a cheap regularizer for the dual gate.
-  </p>
-  <p>
-    020-01 makes the map an input. Scan width 2925.
-    Both gates fall below 020-00 and below 009-00.
-    Once the actor is forced to consume the heatmap, the student is worse
-    than flatten-hold and worse than the unused-head row.
-    “Predict traversability, then use it” is not the next lock on this gate.
-    Heatmap closed.
-  </p>
-</section>
-
-<section>
-  <h2>021 · contact-mode MoE, no table yet</h2>
-  <p>
-    New lock, not leftover concat, not in the CCC freeze.
-    Cheng’s proprioception already has four foot-contact bits
-    (FL, FR, RL, RR after the repo’s foot reindex).
-    Those bits index five last-layer experts:
-    flight, hind, front, diagonal, quad.
-    Three-foot contact maps to quad; laterals map to diagonal.
-    Teacher last layer is copied into all five <code>E_i</code> at start.
-  </p>
-  <p>
-    Row 2 is <code>021-00-flatten_sameday</code>: same-day flatten-hold DAgger,
-    no <code>--contact_moe</code>, Linear 114, <code>scan_dim</code> 32.
-    Then <code>021-01-contact_moe</code> on the same Gym.
+    <a href="index.html">the figure</a>.
     Frozen <code>009-00</code> is not overwritten.
-    There is no hurdle/gap mxd yet. This page does not invent one.
   </p>
 </section>
 
 <footer>
-  020 numbers: critic-checked heatmap jsonl versus same-day 009-00.
-  021: lock text only. Eval path <code>cheng_eval_contact_moe.jsonl</code> is still missing.
+  020: critic-checked heatmap jsonl versus same-day 009-00.
+  021: lock text only. cheng_eval_contact_moe.jsonl is still missing.
 </footer>
 </body>
 </html>
