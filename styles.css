@@ -8,6 +8,19 @@ body {
 }
 a { color: #3273dc; text-decoration: none; }
 a:hover { text-decoration: underline; }
+.site {
+  text-align: center;
+  font-size: 0.88rem;
+  padding: 0.65rem 1rem 0.7rem;
+  border-bottom: 1px solid #dbdbdb;
+}
+.site a { color: #4a4a4a; margin: 0 0.45rem; }
+.site a.on, .site a:hover { color: #222; }
+.takeaway {
+  border-left: 3px solid #363636;
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  margin: 0 0 1.15rem;
+}
 code {
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 0.9em;

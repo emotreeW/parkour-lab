@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mark 4 · Leftover concat</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="site">
+  <a href="index.html">Cheng student</a>
+  <a href="fusion.html">1 fusion</a>
+  <a href="scandots.html">2 scandots</a>
+  <a href="leftover.html" class="on">4 leftover</a>
+  <a href="heads.html">5 heatmap / MoE</a>
+</nav>
+
+<section class="hero">
+  <h1 class="publication-title">Held <code>z</code> can help the Estimator.<br>That is not a method versus 009-00.</h1>
+  <div class="venue">mark 4 · runs 012-00 … 019-00 · leftover gates, not the Cheng student gate</div>
+</section>
+
+<section>
+  <p class="takeaway">
+    Against a proprio-only Estimator, feeding held delayed GRU <code>z</code>
+    raises both leftover gates (013 vs 012: hurdle +0.084, gap +0.022).
+    One more leftover tensor, last pred9 into the mix, keeps both gates
+    (016 vs 013: +0.009 / +0.011).
+    Stacking a third leftover tensor fails at least one gate.
+    The usable sentence is: the 9-d privilege estimate can read visual <code>z</code>.
+    The unusable sentence is: leftover concat is a paper versus flatten-hold <code>009-00</code>.
+    Mark 1 already closed “put already-computed <code>z</code> into an existing slot.”
+  </p>
+  <p>
+    Brown mark on
+    <a href="index.html">the figure</a>:
+    Estimator and mix.
+    Actor width stays Linear 114.
+    Controls are leftover siblings (012, then 013, then 016), not same-day <code>009-00</code>.
+    Run ids stay as logged.
+  </p>
+  <table>
+    <thead>
+      <tr><th></th><th>vs</th><th>hurdle</th><th>gap</th><th>Δh</th><th>Δg</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>012-00 Estimator reads proprio only</td><td>—</td><td class="n">0.849</td><td class="n">0.882</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>013-00 Estimator reads held z</td><td>012</td><td class="n">0.933</td><td class="n">0.904</td><td class="n up">+0.084</td><td class="n up">+0.022</td></tr>
+      <tr><td>014-00 teacher 9-slot ← pred9</td><td>013</td><td class="n">0.968</td><td class="n">0.853</td><td class="n up">+0.035</td><td class="n dn">−0.051</td></tr>
+      <tr><td>015-00 Estimator yaw zeroed</td><td>013</td><td class="n">0.947</td><td class="n">0.750</td><td class="n up">+0.014</td><td class="n dn">−0.154</td></tr>
+      <tr><td>016-00 mix ← pred9</td><td>013</td><td class="n">0.942</td><td class="n">0.915</td><td class="n up">+0.009</td><td class="n up">+0.011</td></tr>
+      <tr><td>017-00 mix yaw ← pred</td><td>016</td><td class="n">0.923</td><td class="n">0.682</td><td class="n dn">−0.019</td><td class="n dn">−0.233</td></tr>
+      <tr><td>018-00 Estimator ← pred9</td><td>016</td><td class="n">0.970</td><td class="n">0.876</td><td class="n up">+0.028</td><td class="n dn">−0.039</td></tr>
+      <tr><td>019-00 mix ← GRU z</td><td>016</td><td class="n">0.926</td><td class="n">0.929</td><td class="n dn">−0.015</td><td class="n up">+0.014</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What the failures still say</h2>
+  <p>
+    013 vs 012 is the only leftover step with a clear dual-gate move.
+    The Estimator’s job is the 9-d <code>priv_explicit</code> the actor already reads.
+    Held <code>z</code> is delayed visual geometry.
+    The 9-d head can use that geometry.
+    That is a locating fact about Cheng’s Estimator, not a new encoder.
+  </p>
+  <p>
+    016 vs 013 is a keep on leftover rules and a small one
+    (both Δ under 0.02, hurdle n=304 / 284).
+    pred9 into mix is another splice of a tensor the student already owns.
+    Treat 016 as a leftover sibling for 017–019, not as a candidate method.
+  </p>
+  <p>
+    014 and 018 win hurdle and lose gap.
+    Filling the teacher’s 9-slot with pred9, or concatenating pred9 into the Estimator
+    that already sees <code>z</code>, makes the student greedier on boxes and worse on slits.
+    Dual-gate stop. Do not keep the hurdle win.
+  </p>
+  <p>
+    015 and 017 attack yaw.
+    Zeroing Estimator yaw drops gap 0.154.
+    Writing predicted yaw into mix 6:8 drops gap 0.233.
+    Cheng’s mix already zeros 6:8 before the encoder.
+    Putting a yaw prediction back into that hole is not free, and it is not
+    the hurdle/gap leftover.
+  </p>
+  <p>
+    019 concatenates GRU <code>z</code> into mix (combination 126).
+    Gap up, hurdle down. Same pattern as 014/018: one terrain is not a keep.
+    After 019 the family stops. Further leftover concat is the 26&nbsp;Nov fusion claim
+    with a new slot name.
+  </p>
+</section>
+
+<footer>
+  Pairwise leftover jsonl, critic-checked. Gate on this page is leftover-vs-leftover,
+  not versus <code>009-00</code>. CCC freeze does not include 012–019.
+</footer>
+</body>
+</html>

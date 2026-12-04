@@ -1,9 +1,13 @@
 # Student Parkour Ablations
 
-Lab log of student DAgger rewirings on Cheng et al., Extreme Parkour (ICRA 2024).
+Isaac Gym Unitree A1 depth-student runs on Cheng et al., Extreme Parkour (ICRA 2024).
 
 Site: **https://emotreew.github.io/parkour-lab/**
 
-There is no positive method. Flatten-hold `009-00` reproduces Cheng §4.1. Fusion, privileged scandots codes, extra-32, 4×6 pool, GRU-step, leftover concat, and heatmap do not raise hurdle and gap MXD together.
+- `index.html` — Cheng student. One figure: the edge each family changed. Run ids kept.
+- `fusion.html` — mark 1. The 0.18 is not actor FiLM / hypernet.
+- `scandots.html` — mark 2. Teacher scandots code crashes hurdle. 007 linvel slot.
+- `leftover.html` — mark 4. Estimator can use held `z`. Not a method versus 009-00.
+- `heads.html` — mark 5. Unused heatmap head does not move the gate. 021 has no mxd.
 
-Cheng Table 2 (p.9) is phase-1 reward / pipeline, not the depth student. Table 3 is distillation (Ours 0.92±0.19). Videos are Isaac Gym, not a real robot.
+Gate on the Cheng page: hurdle and gap both above the same-day paired control. Leftover page uses leftover siblings. Cheng Table 2 is phase-1; Table 3 is distillation. Videos are simulation.
