@@ -54,11 +54,11 @@
   <img src="assets/figures/where.svg" alt="Cheng flatten-hold student with five numbered edges: (1) how z enters the actor, (2) teacher scandots code instead of CNN z, (3) CNN flatten / current slot / GRU hold, (4) leftover concat into Estimator or mix, (5) heatmap head or contact MoE last layer.">
 </figure>
 <p class="jump">
-  <a href="#q1">1 fusion</a>
-  · <a href="#q2">2 scandots code</a>
-  · <a href="#q3">3 encoder edges</a>
-  · <a href="#q4">4 leftover</a>
-  · <a href="#q5">5 heatmap / MoE</a>
+  <a href="fusion.html">1 fusion</a>
+  · <a href="scandots.html">2 scandots</a>
+  · <a href="#q3">3 encoder</a>
+  · <a href="leftover.html">4 leftover</a>
+  · <a href="heads.html">5 heatmap / MoE</a>
 </p>
 
 <section id="videos">
@@ -79,67 +79,6 @@
       <figcaption>Student <code>001-00</code>, concat, ckpt 4800.</figcaption>
     </figure>
   </div>
-</section>
-
-<section id="q1">
-  <h2>1 · How does <code>z</code> enter the actor?</h2>
-  <p>
-    Blue mark on the hold→actor edge.
-    Teacher mixed 0.984, concat student <code>001-00</code> mixed 0.802.
-    The 0.18 might have been this concat.
-    FiLM = the 32 numbers predict a scale and a shift for the other stream.
-  </p>
-  <ul>
-    <li><b>concat</b> — stick <code>z</code> next to the 53-d joint vector. Cheng’s default. <code>001-00</code>.</li>
-    <li><b>film_prop</b> — vision FiLM on the joint MLP. Do not also concatenate <code>z</code>.</li>
-    <li><b>film_vis</b> — joints FiLM on visual features. Still concatenate <code>z</code>.</li>
-    <li><b>hyper_last</b> — <code>z</code> generates the last actor layer <code>W</code>.</li>
-  </ul>
-  <table>
-    <thead>
-      <tr><th></th><th>mixed</th><th>hurdle</th><th>gap</th><th>step</th><th>ramps</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>teacher 000-00</td><td class="n">0.984</td><td class="n">0.997</td><td class="n">0.964</td><td class="n">0.998</td><td class="n">0.995</td></tr>
-      <tr><td>concat 001-00</td><td class="n">0.802</td><td class="n">0.783</td><td class="n">0.788</td><td class="n">0.976</td><td class="n">0.859</td></tr>
-      <tr><td>film_prop</td><td class="n">0.797</td><td class="n">0.772</td><td class="n">0.783</td><td class="n">0.967</td><td class="n">0.758</td></tr>
-      <tr><td>film_vis</td><td class="n">0.806</td><td class="n">0.769</td><td class="n">0.877</td><td class="n">0.951</td><td class="n">0.808</td></tr>
-      <tr><td>film_cat</td><td class="n">0.776</td><td class="n">0.856</td><td class="n">0.869</td><td class="n">0.979</td><td class="n">0.796</td></tr>
-      <tr><td>hyper_last</td><td class="n">0.655</td><td class="n">0.707</td><td class="n">0.709</td><td class="n">0.953</td><td class="n">0.647</td></tr>
-    </tbody>
-  </table>
-  <p>
-    Concat and film_prop tie on mixed. hyper_last is worse on every terrain.
-    The 0.18 is not this edge. Closed 26&nbsp;Nov.
-  </p>
-</section>
-
-<section id="q2">
-  <h2>2 · Visual source: teacher scandots code</h2>
-  <p>
-    Red dashed arrow, teacher → actor.
-    If the 0.18 is “depth instead of scandots,” the actor should close mixed
-    when it reads the teacher’s 32-d scandots code
-    (<code>infer_scandots_latent</code>).
-    Training and eval both use simulator <code>measured_heights</code>.
-    A real robot does not have that vector.
-  </p>
-  <table>
-    <thead>
-      <tr><th></th><th>mixed</th><th>hurdle</th><th>gap</th><th>ramps</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>teacher</td><td class="n">0.984</td><td class="n">0.997</td><td class="n">0.964</td><td class="n">0.995</td></tr>
-      <tr><td>concat 001-00</td><td class="n">0.802</td><td class="n">0.783</td><td class="n">0.788</td><td class="n">0.859</td></tr>
-      <tr><td>006 scandots code → student</td><td class="n">0.861</td><td class="n">0.467</td><td class="n">0.791</td><td class="n">0.976</td></tr>
-    </tbody>
-  </table>
-  <p>
-    Mixed moves 0.06. Hurdle collapses to 0.467. Gap does not move.
-    Privileged height is not a method.
-    <code>007</code> rewrote the linvel slot on frozen <code>001-00</code> then DAgger’d:
-    hurdle 0.690. Closed.
-  </p>
 </section>
 
 <section id="q3">
@@ -172,72 +111,19 @@
   <p>
     Current-frame 32 raises hurdle and ties on gap.
     Pool and GRU-step drop gap by more than 0.26.
-    This four-row negative table is the CCC freeze. Hold is enough.
-  </p>
-</section>
-
-<section id="q4">
-  <h2>4 · Leftover concat into Estimator or mix</h2>
-  <p>
-    Brown mark: tensors the student already computed, gradient detached,
-    concatenated into Estimator or <code>combination_mlp</code>.
-    Same claim as November fusion, one module over. Not a paper method.
-  </p>
-  <ul>
-    <li><b>012</b> — Estimator reads only current proprioception (width 53).</li>
-    <li><b>013</b> — Estimator also reads held <code>z</code> (width 85). Beats 012. Leftover sibling, not vs 009-00.</li>
-    <li><b>016</b> — last pred9 into the mix (combination 94). Beats 013. Still leftover.</li>
-    <li><b>014, 015, 017–019</b> — pred9 into the teacher 9-slot, yaw zero, mix yaw, Estimator←pred9, mix←GRU <code>z</code>. Each fails at least one leftover gate.</li>
-  </ul>
-  <table>
-    <thead>
-      <tr><th></th><th>vs</th><th>hurdle</th><th>gap</th><th>Δh</th><th>Δg</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>012 proprio Estimator</td><td>—</td><td class="n">0.849</td><td class="n">0.882</td><td class="n">—</td><td class="n">—</td></tr>
-      <tr><td>013 Estimator reads z</td><td>012</td><td class="n">0.933</td><td class="n">0.904</td><td class="n up">+0.084</td><td class="n up">+0.022</td></tr>
-      <tr><td>014 teacher 9 ← pred9</td><td>013</td><td class="n">0.968</td><td class="n">0.853</td><td class="n up">+0.035</td><td class="n dn">−0.051</td></tr>
-      <tr><td>015 Estimator yaw 0</td><td>013</td><td class="n">0.947</td><td class="n">0.750</td><td class="n up">+0.014</td><td class="n dn">−0.154</td></tr>
-      <tr><td>016 mix ← pred9</td><td>013</td><td class="n">0.942</td><td class="n">0.915</td><td class="n up">+0.009</td><td class="n up">+0.011</td></tr>
-      <tr><td>017 mix yaw ← pred</td><td>016</td><td class="n">0.923</td><td class="n">0.682</td><td class="n dn">−0.019</td><td class="n dn">−0.233</td></tr>
-      <tr><td>018 Estimator ← pred9</td><td>016</td><td class="n">0.970</td><td class="n">0.876</td><td class="n up">+0.028</td><td class="n dn">−0.039</td></tr>
-      <tr><td>019 mix ← GRU z</td><td>016</td><td class="n">0.926</td><td class="n">0.929</td><td class="n dn">−0.015</td><td class="n up">+0.014</td></tr>
-    </tbody>
-  </table>
-  <p>013 and 016 beat leftover siblings. They are not in the CCC draft.</p>
-</section>
-
-<section id="q5">
-  <h2>5 · Extra head, or last-layer MoE</h2>
-  <p>
-    Purple mark on the actor.
-    <code>020-00</code> trains a traversability head with cross-entropy and does not feed the map in (width 114).
-    Same-day 009-00 hurdle 0.972 / gap 0.921; aux 0.976 / 0.785.
-    <code>020-01</code> adds the map into the observation
-    (<code>a = backbone + a_map</code>): 0.784 / 0.719.
-    Heatmap closed.
-  </p>
-  <p>
-    Contact-mode MoE: four foot-contact bits already in Cheng’s proprioception
-    select among five last-layer experts (flight, hind, front, diagonal, quad).
-    <code>021-00</code> is the same-day flatten-hold DAgger, no MoE flag, still training.
-    No mxd. Frozen 009-00 is not overwritten. Not in the CCC paper.
+    The CCC freeze is extra-32, 4×6, and GRU-step. capture-mix is on this table and not in that draft.
+    Hold is enough.
   </p>
 </section>
 
 <section>
-  <h2>What can be used</h2>
-  <p>
-    A positive method cannot.
-    Flatten-hold <code>009-00</code> reproduces Cheng §4.1, already near Table&nbsp;3.
-    Edge 3 is the CCC negative table: hold is enough; 4×6 and GRU-step drop gap by more than 0.26.
-    The other marks still close a conjecture each. Those write-ups are separate pages, same run ids.
-  </p>
+  <h2>What each edge closed</h2>
   <ul>
-    <li><a href="fusion.html">1 fusion</a> — actor FiLM / hypernet does not close the 0.18. Mixed stays ~0.80.</li>
-    <li><a href="scandots.html">2 scandots</a> — teacher scandots code into the student crashes hurdle. The 0.18 is not missing current height.</li>
-    <li><a href="leftover.html">4 leftover</a> — Estimator can use held <code>z</code> against a proprio-only Estimator. That is not a method versus <code>009-00</code>.</li>
-    <li><a href="heads.html">5 heatmap / MoE</a> — an unused CE head does not move the gate; feeding the map in hurts. MoE has no mxd yet.</li>
+    <li><a href="fusion.html">1 fusion</a> — the 0.18 is not how <code>z</code> enters the actor. concat mixed 0.802, film_prop 0.797, hyper_last worse on every terrain.</li>
+    <li><a href="scandots.html">2 scandots</a> — the 0.18 is not missing current scandots. 006 hurdle 0.467. Privileged height. 007 DAgger after a frozen linvel swap: hurdle 0.690.</li>
+    <li><a href="#q3">3 encoder</a> — Cheng’s hold is enough. extra-32 ties gap. 4×6 and GRU-step drop gap by more than 0.26. CCC freeze. Table on this page.</li>
+    <li><a href="leftover.html">4 leftover</a> — Estimator can use held <code>z</code> versus proprio-only (013 vs 012). That is not a method versus <code>009-00</code>. Same claim as mark 1, different slot.</li>
+    <li><a href="heads.html">5 heatmap / MoE</a> — unused CE head does not move the gate; feeding the map in drops both. 021 has no mxd.</li>
   </ul>
 </section>
 

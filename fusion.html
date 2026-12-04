@@ -33,9 +33,11 @@
     <a href="index.html">the Cheng-student figure</a>:
     the edge from held <code>z</code> into the 50&nbsp;Hz actor.
     Cheng concatenates the 32-d GRU vector with the 53-d joint vector.
-    REAL-style FiLM uses one stream to predict a per-channel scale and shift
-    for the other stream.
-    A hypernetwork lets <code>z</code> write the last actor layer <code>W</code>.
+    film_prop is vision FiLM on the joint MLP (the reverse of REAL, which
+    FiLMs CNN channels with proprioception).
+    film_vis is the closer REAL analogue: joints FiLM visual features,
+    and <code>z</code> is still concatenated.
+    hyper_last lets <code>z</code> write the last actor layer <code>W</code>.
   </p>
   <p>
     Four students, same frozen teacher <code>000-00</code>, same DAgger 5000,
