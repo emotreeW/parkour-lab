@@ -1,13 +1,9 @@
 # Student Parkour Ablations
 
-Isaac Gym Unitree A1 depth-student runs on the Cheng extreme-parkour stack.
+Lab log of student DAgger rewirings on Cheng et al., Extreme Parkour (ICRA 2024).
 
 Site: **https://emotreew.github.io/parkour-lab/**
 
-Layout follows Cheng et al., [extreme-parkour.github.io](https://extreme-parkour.github.io/) (white page, centered title, dark link buttons, videos first).
+There is no positive method. Flatten-hold `009-00` reproduces Cheng §4.1. Fusion, privileged scandots codes, extra-32, 4×6 pool, GRU-step, leftover concat, and heatmap do not raise hurdle and gap MXD together.
 
-Numbers come from published-capture eval (`mxd_mean` = waypoints / 7, 256 envs). The gate is hurdle **and** gap both above the same-day paired control. A tie is not a gain.
-
-Videos are simulation (teacher `000-00` ckpt 0, student `001-00` ckpt 4800), not a real robot.
-
-Do not treat leftover concat (012–019) or heatmap `020` as a method paper. CCC freeze is flatten-hold `009-00` plus extra-32, 4×6 pool, GRU-step.
+Cheng Table 2 (p.9) is phase-1 reward / pipeline, not the depth student. Table 3 is distillation (Ours 0.92±0.19). Videos are Isaac Gym, not a real robot.

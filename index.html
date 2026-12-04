@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Student depth-parkour DAgger runs on Cheng et al. Extreme Parkour (ICRA 2024).">
+  <meta name="description" content="Lab log of student DAgger rewirings on Cheng Extreme Parkour. No positive method.">
   <title>Student Parkour Ablations</title>
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <section class="hero">
-  <h1 class="publication-title">Student Parkour Ablations</h1>
+  <h1 class="publication-title">What we actually changed<br>on Cheng’s student</h1>
   <div class="publication-authors">
     <a href="https://github.com/emotreeW">Jiale Guo</a>
     <div class="affil">School of Mechanical Science and Engineering<br>Huazhong University of Science and Technology</div>
-    <div class="venue">lab log &nbsp;·&nbsp; Isaac Gym / Unitree A1 &nbsp;·&nbsp; Cheng stack</div>
+    <div class="venue">lab log &nbsp;·&nbsp; Isaac Gym / Unitree A1 &nbsp;·&nbsp; no real robot</div>
   </div>
   <div class="publication-links">
-    <a href="https://github.com/emotreeW/parkour-lab">Code</a>
+    <a href="https://github.com/emotreeW/parkour-lab">This repo</a>
     <a href="https://arxiv.org/abs/2309.14341">Cheng arXiv</a>
     <a href="https://extreme-parkour.github.io/">Cheng project</a>
     <a href="https://github.com/chengxuxin/extreme-parkour">Cheng code</a>
@@ -26,113 +26,272 @@
 </section>
 
 <section>
-  <h2>Abstract</h2>
+  <h2>There is no method here</h2>
   <p>
-    Student DAgger runs on the Extreme Parkour stack of Cheng, Shi, Agarwal, and Pathak (ICRA 2024).
-    The teacher is frozen <code>000-00</code> (scandots PPO, <code>model_0.pt</code>).
-    Each student trains 5000 iterations from a front depth camera.
-    A run is accepted only if both hurdle and gap <code>mxd_mean</code>
-    (waypoints / 7, 256 envs, published-capture) exceed the
-    <em>same-day paired</em> control. A tie is not a gain.
-    Mixed, step, and ramps are reported and do not enter the gate.
-    Cheng Table 2 (hurdle 0.99±0.05, gap 0.96±0.14) is a phase-1 reward ablation, not this gate.
+    Cheng, Shi, Agarwal, and Pathak already distill a scandots teacher into a
+    front-depth student: CNN at about 10&nbsp;Hz, joint actor at 50&nbsp;Hz,
+    last GRU latent <code>z</code> held between camera ticks
+    (Extreme Parkour, ICRA 2024, §4.1).
+    We froze their teacher as <code>000-00</code> and spent the next weeks
+    changing one wire at a time on that student.
+    None of those wires beat the flatten-hold control
+    <code>009-00</code> on both hurdle and gap MXD.
+    MXD is waypoints reached in 30&nbsp;s divided by 7, mean over 256 robots,
+    published-capture eval. A tie is not a gain.
   </p>
   <p>
-    The clips below are Isaac Gym, not a real robot.
-    Left: teacher <code>000-00</code> checkpoint 0.
-    Right: early concat student <code>001-00</code> checkpoint 4800.
-    The flatten-hold control used later is <code>009-00</code>; those two clips predate it.
-    Leftover concat (012–019) and heatmap 020 are not treated as methods.
-    <code>021-00</code> is still training.
+    Cheng Table&nbsp;2 is not the depth student.
+    Page&nbsp;8 says Table&nbsp;2 tests <em>reward design and the phase-1 pipeline</em>
+    (Ours total MXD 0.98±0.09).
+    Table&nbsp;3 tests <em>distillation</em> (Ours 0.92±0.19, oracle yaw 0.94±0.19).
+    Our teacher mixed 0.984 sits on Table&nbsp;2.
+    Flatten-hold <code>009-00</code> mixed 0.932 sits on Table&nbsp;3.
+    The early concat student <code>001-00</code> mixed 0.802 sits below Table&nbsp;3.
+    Later rewirings that drop gap to ~0.67 are worse than Cheng’s published student.
+    We have no real-robot numbers, so we cannot claim we matched the project-page videos.
+  </p>
+  <p>
+    The only writeable claim is negative: Cheng’s published hold already saturates
+    this simulator gate; splicing a tensor that the encoder already computed
+    does not open a paper.
   </p>
 </section>
 
 <section id="videos">
-  <h2>Simulation</h2>
+  <h2>What the clips are</h2>
+  <p>
+    Left is the frozen teacher (scandots PPO, checkpoint 0).
+    Right is the <em>early concat student</em> <code>001-00</code> at checkpoint 4800,
+    mixed 0.80, not the later flatten-hold control.
+    Both are Isaac Gym. There is no onboard D435 clip.
+  </p>
   <div class="videos">
     <figure>
       <video src="assets/videos/teacher.mp4" autoplay muted loop playsinline controls></video>
-      <figcaption>Teacher <code>000-00</code>, scandots PPO, ckpt 0.</figcaption>
+      <figcaption>Teacher <code>000-00</code>, privileged scandots, ckpt 0.</figcaption>
     </figure>
     <figure>
       <video src="assets/videos/student.mp4" autoplay muted loop playsinline controls></video>
-      <figcaption>Student <code>001-00</code>, front depth concat, ckpt 4800.</figcaption>
+      <figcaption>Student <code>001-00</code>, concat depth, ckpt 4800. This is the 0.80 student, not <code>009-00</code>.</figcaption>
     </figure>
-  </div>
-  <div class="stills">
-    <img src="assets/stills/t1.png" alt="teacher still 1">
-    <img src="assets/stills/t2.png" alt="teacher still 2">
-    <img src="assets/stills/t3.png" alt="teacher still 3">
-    <img src="assets/stills/t4.png" alt="teacher still 4">
-    <img src="assets/stills/t5.png" alt="teacher still 5">
-    <img src="assets/stills/t6.png" alt="teacher still 6">
-    <img src="assets/stills/s1.png" alt="student still 1">
-    <img src="assets/stills/s2.png" alt="student still 2">
-    <img src="assets/stills/s3.png" alt="student still 3">
-    <img src="assets/stills/s4.png" alt="student still 4">
-    <img src="assets/stills/s5.png" alt="student still 5">
-    <img src="assets/stills/s6.png" alt="student still 6">
   </div>
 </section>
 
-<section id="method">
-  <h2>Flatten-hold student</h2>
+<section>
+  <h2>The stack we never changed</h2>
   <p>
-    Cheng §4.1: depth CNN at about 10&nbsp;Hz, actor at 50&nbsp;Hz.
-    On None-ticks the last GRU z and yaw are copied.
-    The CCC freeze is extra-32, 4×6 pool, and GRU-step against <code>009-00</code>.
-    012–019 and heatmap 020 are not in that draft.
+    Frozen teacher <code>000-00</code> <code>model_0.pt</code>.
+    Student DAgger 5000 iterations, seed 1, Unitree A1, Isaac Gym.
+    Depth CNN <code>DepthOnlyFCBackbone58x87</code> reads
+    <code>depth_buffer[:, -2]</code>.
+    Actor first Linear is 114 unless a row names a wider layer.
+    Gate is hurdle <em>and</em> gap MXD above the same-day paired control.
+    Mixed, step, ramps are logged and do not stop a run.
   </p>
   <figure class="wide">
     <img src="assets/figures/fig2_pipeline.png" alt="flatten-hold block diagram">
-    <figcaption>Figure 2. Flatten-hold student. Hertz is written on the box. Depth frames are schematic, not a D435 capture.</figcaption>
-  </figure>
-  <figure class="wide">
-    <img src="assets/figures/fig1_teaser.png" alt="teaser mosaic">
-    <figcaption>Figure 1. Teacher on hurdle and gap, and student <code>001-00</code>. Simulation frames.</figcaption>
+    <figcaption>
+      Flatten-hold student (Cheng §4.1). Depth at 10&nbsp;Hz, actor at 50&nbsp;Hz,
+      <code>z</code> copied on the ticks with no new image.
+      Every later row changes one edge of this graph, or splices a detached tensor into a slot that already exists.
+    </figcaption>
   </figure>
 </section>
 
-<section id="results">
-  <h2>Results</h2>
+<section>
+  <h2>1. How does <code>z</code> enter the actor?</h2>
   <p>
-    Click a point or a table row. Dashed lines are that run’s paired control.
-    The open gold circle is Cheng Table 2 (not the gate).
+    First question, 26&nbsp;Nov: the teacher is mixed 0.984, the concat student
+    <code>001-00</code> is 0.802. That 0.18 might have been “we concatenated
+    the 32-d visual vector into the joint MLP, and another fusion would close it.”
+    Four fusions, same DAgger budget:
   </p>
-  <p class="filters" id="filters"></p>
-  <div id="scatter"></div>
-  <div class="table-wrap">
-    <table id="table">
-      <thead>
-        <tr>
-          <th>id</th>
-          <th>what changed</th>
-          <th>hurdle</th>
-          <th>gap</th>
-          <th>Δh</th>
-          <th>Δg</th>
-          <th>vs</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-  </div>
-  <div id="detail"></div>
+  <ul>
+    <li><b>concat</b> — stick the 32 numbers next to the 53-d joint vector and run one MLP. This is Cheng’s default and our <code>001-00</code>.</li>
+    <li><b>film_prop</b> — the 32 numbers predict a scale and a shift for the joint MLP (FiLM: feature-wise linear modulation). Vision modulates joints. <code>z</code> is not also concatenated.</li>
+    <li><b>film_vis</b> — the reverse: joints predict scale and shift on the visual features. <code>z</code> is still concatenated.</li>
+    <li><b>film_cat</b> — concatenate <code>z</code> and FiLM the first hidden layer.</li>
+    <li><b>hyper_last</b> — <code>z</code> generates the last actor layer’s weights.</li>
+  </ul>
+  <table>
+    <thead>
+      <tr><th></th><th>mixed</th><th>hurdle</th><th>gap</th><th>step</th><th>ramps</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>teacher 000-00</td><td class="n">0.984</td><td class="n">0.997</td><td class="n">0.964</td><td class="n">0.998</td><td class="n">0.995</td></tr>
+      <tr><td>concat 001-00</td><td class="n">0.802</td><td class="n">0.783</td><td class="n">0.788</td><td class="n">0.976</td><td class="n">0.859</td></tr>
+      <tr><td>film_prop</td><td class="n">0.797</td><td class="n">0.772</td><td class="n">0.783</td><td class="n">0.967</td><td class="n">0.758</td></tr>
+      <tr><td>film_vis</td><td class="n">0.806</td><td class="n">0.769</td><td class="n">0.877</td><td class="n">0.951</td><td class="n">0.808</td></tr>
+      <tr><td>film_cat</td><td class="n">0.776</td><td class="n">0.856</td><td class="n">0.869</td><td class="n">0.979</td><td class="n">0.796</td></tr>
+      <tr><td>hyper_last</td><td class="n">0.655</td><td class="n">0.707</td><td class="n">0.709</td><td class="n">0.953</td><td class="n">0.647</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Concat and film_prop are a tie on mixed.
+    hyper_last is worse on every terrain.
+    film_vis moves gap and leaves mixed at 0.80.
+    The 0.18 is not this fusion. Closed 26&nbsp;Nov. Not a paper.
+  </p>
+</section>
+
+<section>
+  <h2>2. Is the 0.18 “depth instead of scandots”?</h2>
+  <p>
+    If the student is blind to geometry that scandots see, giving it the
+    teacher’s 32-d scandots code should close mixed.
+    <code>006-00</code> does that: the actor reads
+    <code>infer_scandots_latent</code> from the frozen teacher.
+    Training and eval both use simulator <code>measured_heights</code>.
+    There is no such vector on a real robot, so this row cannot be a method.
+  </p>
+  <table>
+    <thead>
+      <tr><th></th><th>mixed</th><th>hurdle</th><th>gap</th><th>ramps</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>teacher</td><td class="n">0.984</td><td class="n">0.997</td><td class="n">0.964</td><td class="n">0.995</td></tr>
+      <tr><td>concat 001-00</td><td class="n">0.802</td><td class="n">0.783</td><td class="n">0.788</td><td class="n">0.859</td></tr>
+      <tr><td>006 scandots code → student</td><td class="n">0.861</td><td class="n">0.467</td><td class="n">0.791</td><td class="n">0.976</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Mixed moves 0.06, not 0.18. Hurdle collapses. Gap does not move.
+    Privileged height is not “better terrain code.” Stopped as a direction.
+  </p>
+  <p>
+    <code>007</code> froze <code>001-00</code>, rewrote the linear-velocity slot, then DAgger’d.
+    Frozen mixed: ground-truth 0.781 / estimator 0.822 / zeros 0.737.
+    After DAgger: mixed 0.804, hurdle 0.690, gap 0.813.
+    Slot-binding plus DAgger is not a method. Closed.
+  </p>
+</section>
+
+<section>
+  <h2>3. One edge of flatten-hold</h2>
+  <p>
+    After 26&nbsp;Nov the control is Cheng’s own student,
+    reproduced as <code>009-00</code>: flatten the CNN volume, hold <code>z</code>
+    on ticks with no new image.
+    Same-day pairings: hurdle 0.967, gap 0.932–0.940.
+    Three wires, each already in Cheng §4.1 or in Zhuang’s 50&nbsp;Hz GRU:
+  </p>
+  <ul>
+    <li><b>extra-32</b> — the CNN already ran on the current buffer slot <code>[:, -1]</code>. Cheng’s GRU and actor read the delayed slot <code>[:, -2]</code>. Concatenate that unused current 32 into the actor (width 114→146). Control is a same-width sibling filled from the delayed slot, not 009-00.</li>
+    <li><b>4×6 pool</b> — after conv2 the volume is 64×25×39. Cheng flattens 62400 numbers into a Linear. AdaptiveAvgPool to (4,6) is a coarse grid (25=4×6+1, 39=6×6+3, bins uneven). Same GRU, same actor 114. Control is same-day 009-00.</li>
+    <li><b>GRU-step</b> — Zhuang steps a GRU inside the 50&nbsp;Hz policy. Cheng holds. We only step Cheng’s encoder GRU on None-ticks; yaw still held. Control is same-day 009-00 hold.</li>
+  </ul>
+  <table>
+    <thead>
+      <tr><th></th><th>hurdle</th><th>gap</th><th>Δh</th><th>Δg</th><th>gate</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>008-00 delayed extra-32</td><td class="n">0.779</td><td class="n">0.826</td><td class="n">—</td><td class="n">—</td><td>control</td></tr>
+      <tr><td>008-01 current extra-32</td><td class="n">0.892</td><td class="n">0.817</td><td class="n up">+0.113</td><td class="n tie">−0.009</td><td>fail (gap tie)</td></tr>
+      <tr><td>009-00 flatten-hold (vs 4×6)</td><td class="n">0.967</td><td class="n">0.940</td><td class="n">—</td><td class="n">—</td><td>control</td></tr>
+      <tr><td>009-01 4×6 pool</td><td class="n">0.975</td><td class="n">0.675</td><td class="n tie">+0.008</td><td class="n dn">−0.265</td><td>fail</td></tr>
+      <tr><td>009-00 hold (vs GRU-step)</td><td class="n">0.967</td><td class="n">0.932</td><td class="n">—</td><td class="n">—</td><td>control</td></tr>
+      <tr><td>010-00 GRU-step</td><td class="n">0.965</td><td class="n">0.671</td><td class="n tie">−0.002</td><td class="n dn">−0.261</td><td>fail</td></tr>
+      <tr><td>009-00 (vs capture-mix)</td><td class="n">0.966</td><td class="n">0.920</td><td class="n">—</td><td class="n">—</td><td>control</td></tr>
+      <tr><td>011-00 capture-mix</td><td class="n">0.943</td><td class="n">0.850</td><td class="n dn">−0.023</td><td class="n dn">−0.070</td><td>fail</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Current-frame 32 raises hurdle and ties on gap.
+    Pool and GRU-step leave hurdle tied and drop gap by more than 0.26.
+    Aligning the mix buffer with the 10&nbsp;Hz capture also fails both gates.
+    This four-row negative table is the CCC freeze.
+    Cheng’s hold is enough on this stack. None of the three edges is a method.
+  </p>
   <figure class="wide">
     <img src="assets/figures/fig3_results.png" alt="dual-gate bars">
-    <figcaption>Figure 3. Dual-gate bars for the three CCC rewirings. Teal is the paired control, coral is the rewired row.</figcaption>
+    <figcaption>Hurdle and gap for extra-32, 4×6, and GRU-step. Teal is the paired control.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>4. Leftover concat (012–019)</h2>
+  <p>
+    After flatten-hold, the next family took tensors the student had already
+    computed, detached the gradient, and concatenated them into the Estimator
+    or into <code>combination_mlp</code> — slots that already exist.
+    That is the same claim as November fusion, moved one module over.
+  </p>
+  <ul>
+    <li><b>012</b> — Estimator reads only current 53-d proprioception (width 53).</li>
+    <li><b>013</b> — Estimator also reads held delayed GRU <code>z</code> (width 85). Beats 012 on both gates. Kept as a leftover sibling, not as a method versus 009-00.</li>
+    <li><b>014</b> — teacher’s 9-slot filled with student’s detached pred9. Wins hurdle, loses gap versus 013.</li>
+    <li><b>015</b> — zero yaw channels on the Estimator clone. Gap −0.154.</li>
+    <li><b>016</b> — last pred9 into the depth GRU mix (combination 94). Beats 013 on both leftover gates. Still leftover concat.</li>
+    <li><b>017–019</b> — write pred yaw into mix, concat pred9 into Estimator, concat GRU <code>z</code> into mix. Each fails versus 016 on at least one gate.</li>
+  </ul>
+  <table>
+    <thead>
+      <tr><th></th><th>vs</th><th>hurdle</th><th>gap</th><th>Δh</th><th>Δg</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>012 proprio Estimator</td><td>—</td><td class="n">0.849</td><td class="n">0.882</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>013 Estimator reads z</td><td>012</td><td class="n">0.933</td><td class="n">0.904</td><td class="n up">+0.084</td><td class="n up">+0.022</td></tr>
+      <tr><td>014 teacher 9 ← pred9</td><td>013</td><td class="n">0.968</td><td class="n">0.853</td><td class="n up">+0.035</td><td class="n dn">−0.051</td></tr>
+      <tr><td>015 Estimator yaw 0</td><td>013</td><td class="n">0.947</td><td class="n">0.750</td><td class="n up">+0.014</td><td class="n dn">−0.154</td></tr>
+      <tr><td>016 mix ← pred9</td><td>013</td><td class="n">0.942</td><td class="n">0.915</td><td class="n up">+0.009</td><td class="n up">+0.011</td></tr>
+      <tr><td>017 mix yaw ← pred</td><td>016</td><td class="n">0.923</td><td class="n">0.682</td><td class="n dn">−0.019</td><td class="n dn">−0.233</td></tr>
+      <tr><td>018 Estimator ← pred9</td><td>016</td><td class="n">0.970</td><td class="n">0.876</td><td class="n up">+0.028</td><td class="n dn">−0.039</td></tr>
+      <tr><td>019 mix ← GRU z</td><td>016</td><td class="n">0.926</td><td class="n">0.929</td><td class="n dn">−0.015</td><td class="n up">+0.014</td></tr>
+    </tbody>
+  </table>
+  <p>
+    013 and 016 beat their leftover siblings.
+    They do not license concatenating detached <code>z</code> into an existing slot
+    as an ICRA method, and they are not in the CCC draft.
+    Closed as a paper path.
+  </p>
+</section>
+
+<section>
+  <h2>5. Heatmap, then contact MoE</h2>
+  <p>
+    <code>020-00</code> trains an extra traversability head with cross-entropy
+    and does not feed the map to the actor. Width stays 114.
+    Same-day 009-00 was hurdle 0.972 / gap 0.921; aux is 0.976 / 0.785.
+    <code>020-01</code> adds the map into the observation
+    (<code>a = backbone + a_map</code>, scan width 2925): hurdle 0.784 / gap 0.719.
+    Both fail the dual gate. Heatmap closed.
+  </p>
+  <p>
+    Contact-mode MoE is a new lock, not leftover concat.
+    Four foot-contact bits already in Cheng’s proprioception select among five
+    last-layer experts (flight, hind, front, diagonal, quad).
+    Row 2 is a same-day flatten-hold DAgger <code>021-00</code> with no MoE flag.
+    Then <code>021-01</code> with the flag.
+    <code>021-00</code> is training. There is no mxd table. Frozen 009-00 is not overwritten.
+    This family is not in the CCC paper.
+  </p>
+</section>
+
+<section>
+  <h2>What can actually be used</h2>
+  <p>
+    A positive method cannot.
+    Flatten-hold <code>009-00</code> is a reproduction of Cheng §4.1, already near Table&nbsp;3.
+    Fusion, privileged scandots codes, linvel-slot DAgger, extra-32, 4×6, GRU-step,
+    leftover concat, and heatmap do not raise hurdle and gap together.
+    CCC can take that four-row negative table.
+    ICRA / IROS still need a failure Cheng’s student does not already close —
+    a real robot, a sensor the front camera does not have, a terrain this gate never sees —
+    not another splice of a tensor the encoder already owns.
+  </p>
+  <figure class="wide">
+    <img src="assets/figures/fig1_teaser.png" alt="simulation stills">
+    <figcaption>Isaac Gym stills. Teacher on hurdle and gap; student 001-00 on mixed boxes.</figcaption>
   </figure>
 </section>
 
 <footer>
-  Cheng, X., Shi, K., Agarwal, A., and Pathak, D.
-  Extreme Parkour with Legged Robots. ICRA 2024.
-  Numbers are critic-checked eval jsonl. Videos are simulation.
-  <code>021-00</code> has no mxd yet.
+  Cheng, X., Shi, K., Agarwal, A., and Pathak, D. Extreme Parkour with Legged Robots.
+  ICRA 2024. Table&nbsp;2 p.9 (phase-1 pipeline); Table&nbsp;3 (distillation); §4.1 (flatten-hold).
+  Numbers: critic-checked eval jsonl, 26&nbsp;Nov note, CCC freeze.
+  Videos are simulation. 021-00 has no mxd yet.
 </footer>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
 </body>
 </html>
