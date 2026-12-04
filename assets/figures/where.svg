@@ -105,8 +105,8 @@
   <text x="87" y="374" text-anchor="middle" class="t tiny">IMU, joints, contact</text>
   <path class="arr" d="M 146 350 C 240 350, 300 280, 338 250"/>
   <path class="arr" d="M 146 370 C 400 420, 640 280, 678 250"/>
-  <text x="210" y="338" class="t tiny">into mix</text>
-  <text x="430" y="400" class="t tiny">into actor (always)</text>
+  <text x="168" y="318" class="t tiny">p into mix</text>
+  <text x="200" y="408" class="t tiny">p into actor, always</text>
 
   <!-- estimator -->
   <rect class="box" x="338" y="330" width="148" height="64" rx="6"/>
@@ -118,7 +118,8 @@
   </a>
   <path class="arr-d" stroke="#8a5a12" d="M 412 264 L 412 328"/>
   <path class="arr-d" stroke="#8a5a12" d="M 486 362 C 580 362, 640 300, 678 250"/>
-  <text x="430" y="300" class="t tiny" fill="#8a5a12">4: 013 z→Estimator · 016 pred9→mix</text>
+  <text x="500" y="318" class="t tiny" fill="#8a5a12">013 z into Estimator</text>
+  <text x="520" y="390" class="t tiny" fill="#8a5a12">016 pred9 into mix / actor 9-slot</text>
 
   <!-- legend -->
   <line x1="28" y1="430" x2="972" y2="430" stroke="#dbdbdb"/>
