@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lab log of student DAgger rewirings on Cheng Extreme Parkour. Architecture by edge, every run 000–021.">
   <title>Mark 2 · Teacher scandots code</title>
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -12,35 +13,34 @@
   <a href="index.html">Cheng student</a>
   <a href="fusion.html">1 fusion</a>
   <a href="scandots.html" class="on">2 scandots</a>
-  <a href="index.html#q3">3 encoder</a>
+  <a href="encoder.html">3 encoder</a>
   <a href="leftover.html">4 leftover</a>
   <a href="heads.html">5 heatmap / MoE</a>
 </nav>
-
 <section class="hero">
   <h1 class="publication-title">The 0.18 is not missing<br>current scandots height</h1>
   <div class="venue">mark 2 · 006-00, 007 · privileged, not deployable</div>
 </section>
-
-<section>
-  <p class="takeaway">
-    If the student were only blind to geometry that scandots see, giving it the
-    teacher’s 32-d scandots code should lift hurdle toward 0.997.
-    <code>006-00</code> does the opposite: hurdle 0.467.
-  </p>
+<section><p class="takeaway">If the student were only blind to geometry that scandots see, giving it the teacher’s 32-d scandots code should lift hurdle toward 0.997. <code>006-00</code> does the opposite: hurdle 0.467.</p><figure class="arch"><img src="assets/figures/arch_scandots.svg?v=2" alt="Mark 2 overview: teacher scandots 32 into the student actor."></figure></section>
+<section class="runs">
+<article class="run" id="006-00">
+  <h3><code>006-00</code> · actor reads teacher scandots 32</h3>
   <figure class="arch">
-    <img src="assets/figures/arch_scandots.svg" alt="Architecture: 006-00 teacher scandots code into the student actor, skipping CNN z. 007 rewrites the linvel slot on frozen 001-00 then DAgger.">
+    <img src="assets/figures/runs/006-00.svg?v=2" alt="006-00: teacher scandots 32 → actor">
   </figure>
-  <p>
-    Red dashed arrow on
-    <a href="index.html">the figure</a>.
-    Heading still comes from the depth yaw head.
-    A real robot has no <code>measured_heights</code>.
-  </p>
+  <p class="closed">If the student were only blind to geometry scandots see, hurdle should move toward the teacher’s 0.997. It does the opposite: hurdle 0.467, mixed 0.861, gap 0.791, ramps 0.976. Privileged, not a method.</p>
+</article>
+
+<article class="run" id="007">
+  <h3><code>007</code> · rewrite the linvel slot, then DAgger</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/007.svg?v=2" alt="007: linvel slot freeze-eval, then DAgger">
+  </figure>
+  <p class="closed">Freeze-eval mixed: gt 0.781 / estimator 0.822 / zeros 0.737. Then DAgger: mixed 0.804, hurdle 0.690, gap 0.813. Eval-time slot swap is not train-time use. Ross 2011 / de Haan 2019 already split those columns.</p>
+</article>
+
 </section>
 
-<footer>
-  006: 26–27 Nov notes, critic-checked model_last.pt. 007 DAgger: 27 Nov note.
-</footer>
+<footer>006: 26–27 Nov notes, critic-checked model_last.pt. 007 DAgger: 27 Nov note.</footer>
 </body>
 </html>

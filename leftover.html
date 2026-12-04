@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lab log of student DAgger rewirings on Cheng Extreme Parkour. Architecture by edge, every run 000–021.">
   <title>Mark 4 · Leftover concat</title>
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -12,36 +13,82 @@
   <a href="index.html">Cheng student</a>
   <a href="fusion.html">1 fusion</a>
   <a href="scandots.html">2 scandots</a>
-  <a href="index.html#q3">3 encoder</a>
+  <a href="encoder.html">3 encoder</a>
   <a href="leftover.html" class="on">4 leftover</a>
   <a href="heads.html">5 heatmap / MoE</a>
 </nav>
-
 <section class="hero">
   <h1 class="publication-title">Held <code>z</code> can help the Estimator.<br>That is not a method versus 009-00.</h1>
   <div class="venue">mark 4 · 012-00 … 019-00 · leftover gates</div>
 </section>
-
-<section>
-  <p class="takeaway">
-    Against a proprio-only Estimator, feeding held delayed GRU <code>z</code>
-    raises both leftover gates (013 vs 012).
-    Stacking a third leftover tensor fails at least one gate.
-    Mark 1 already closed putting already-computed <code>z</code> into an existing slot.
-  </p>
+<section><p class="takeaway">Against a proprio-only Estimator, feeding held delayed GRU <code>z</code> raises both leftover gates (013 vs 012). Stacking a third leftover tensor fails at least one gate. Mark 1 already closed putting already-computed <code>z</code> into an existing slot.</p><figure class="arch"><img src="assets/figures/arch_leftover.svg?v=2" alt="Mark 4 overview: leftover concat into Estimator or mix."></figure></section>
+<section class="runs">
+<article class="run" id="012-00">
+  <h3><code>012-00</code> · Estimator reads proprio only</h3>
   <figure class="arch">
-    <img src="assets/figures/arch_leftover.svg" alt="Architecture of leftover concat: 012 proprio-only Estimator, 013 Estimator reads held z, 016 mix reads pred9, 014 015 017 018 019 other leftover slots.">
+    <img src="assets/figures/runs/012-00.svg?v=2" alt="012-00: Estimator ← p 53">
   </figure>
-  <p>
-    Brown mark on
-    <a href="index.html">the figure</a>.
-    Actor width stays Linear 114.
-    Controls are leftover siblings, not same-day <code>009-00</code>.
-  </p>
+  <p class="closed">Proprio Estimator hurdle 0.849 (n=278), gap 0.882 (n=494). Control for 013, not for flatten-hold 009-00.</p>
+</article>
+
+<article class="run" id="013-00">
+  <h3><code>013-00</code> · Estimator reads held delayed z</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/013-00.svg?v=2" alt="013-00: Estimator ← cat(p, held z)">
+  </figure>
+  <p class="closed">Versus 012: hurdle 0.933, gap 0.904 (Δ +0.084 / +0.022). Estimator can use held z versus proprio-only. That is a locating fact about pred9, not a method versus 009-00.</p>
+</article>
+
+<article class="run" id="014-00">
+  <h3><code>014-00</code> · DAgger teacher 9-slot ← student pred9</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/014-00.svg?v=2" alt="014-00: teacher query 9-slot = pred9">
+  </figure>
+  <p class="closed">Versus 013: hurdle 0.968, gap 0.853 (Δ +0.035 / −0.051). Only one leftover gate up. Matching the teacher 9-slot to pred9 is unused.</p>
+</article>
+
+<article class="run" id="015-00">
+  <h3><code>015-00</code> · Estimator yaw channels written 0</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/015-00.svg?v=2" alt="015-00: Estimator 6:8 ← 0">
+  </figure>
+  <p class="closed">Versus 013: hurdle 0.947, gap 0.750 (Δ +0.014 / −0.154). Zeroing mix-style yaw on the Estimator 53 drops gap. Unused.</p>
+</article>
+
+<article class="run" id="016-00">
+  <h3><code>016-00</code> · mix reads detached pred9</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/016-00.svg?v=2" alt="016-00: mix ← cat(CNN 32, p 53, pred9)">
+  </figure>
+  <p class="closed">Versus 013: hurdle 0.942, gap 0.915 (small keep on both leftover gates). Mark 1 already closed putting an already-computed tensor into an existing slot. Not a method versus 009-00.</p>
+</article>
+
+<article class="run" id="017-00">
+  <h3><code>017-00</code> · mix yaw ← predicted yaw</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/017-00.svg?v=2" alt="017-00: mix 6:8 ← pred yaw">
+  </figure>
+  <p class="closed">Versus 016: hurdle 0.923, gap 0.682 (Δ gap −0.23). Putting yaw into Cheng’s zeroed mix 6:8 drops gap. Unused.</p>
+</article>
+
+<article class="run" id="018-00">
+  <h3><code>018-00</code> · Estimator also reads pred9</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/018-00.svg?v=2" alt="018-00: Estimator ← cat(p, z, pred9)">
+  </figure>
+  <p class="closed">Versus 016: hurdle 0.970, gap 0.876. Hurdle up, gap down. A third leftover tensor fails at least one leftover gate.</p>
+</article>
+
+<article class="run" id="019-00">
+  <h3><code>019-00</code> · mix also reads GRU z</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/019-00.svg?v=2" alt="019-00: mix ← cat(CNN 32, p, pred9, z)">
+  </figure>
+  <p class="closed">Versus 016: hurdle 0.926, gap 0.929. Gap up, hurdle down. Same claim as mark 1, different slot. Leftover concat closed.</p>
+</article>
+
 </section>
 
-<footer>
-  Pairwise leftover jsonl, critic-checked. Not in the CCC freeze.
-</footer>
+<footer>Pairwise leftover jsonl, critic-checked. Not in the CCC freeze.</footer>
 </body>
 </html>

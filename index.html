@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lab log of student DAgger rewirings on Cheng Extreme Parkour. No positive method.">
+  <meta name="description" content="Lab log of student DAgger rewirings on Cheng Extreme Parkour. Architecture by edge, every run 000–021.">
   <title>Student Parkour Ablations</title>
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -13,11 +13,10 @@
   <a href="index.html" class="on">Cheng student</a>
   <a href="fusion.html">1 fusion</a>
   <a href="scandots.html">2 scandots</a>
-  <a href="index.html#q3">3 encoder</a>
+  <a href="encoder.html">3 encoder</a>
   <a href="leftover.html">4 leftover</a>
   <a href="heads.html">5 heatmap / MoE</a>
 </nav>
-
 <section class="hero">
   <h1 class="publication-title">What we actually changed<br>on Cheng’s student</h1>
   <div class="publication-authors">
@@ -48,20 +47,66 @@
     Our teacher mixed 0.984 sits on Table&nbsp;2.
     <code>009-00</code> mixed 0.932 sits on Table&nbsp;3.
     There is no real-robot number and no positive method.
+    <code>003-00</code>–<code>005-00</code> were never folders:
+    those fusion rows were logged as film_vis / film_cat / hyper_last.
   </p>
 </section>
-
 <figure class="where">
-  <img src="assets/figures/where.svg" alt="Cheng flatten-hold student with five numbered edges: (1) how z enters the actor, (2) teacher scandots code instead of CNN z, (3) CNN flatten / current slot / GRU hold, (4) leftover concat into Estimator or mix, (5) heatmap head or contact MoE last layer.">
+  <img src="assets/figures/where.svg?v=2" alt="Cheng flatten-hold student with five numbered edges.">
 </figure>
 <p class="jump">
   <a href="fusion.html">1 fusion</a>
   · <a href="scandots.html">2 scandots</a>
-  · <a href="#q3">3 encoder</a>
+  · <a href="encoder.html">3 encoder</a>
   · <a href="leftover.html">4 leftover</a>
   · <a href="heads.html">5 heatmap / MoE</a>
 </p>
-
+<section id="catalog"><h2>Every run, by the edge it changed</h2>
+<h3 class="cat">Frozen teacher</h3>
+<div class="catalog">
+<a href="index.html#000-00"><img src="assets/figures/runs/000-00.svg?v=2" alt=""><span><code>000-00</code></span><small>scandots PPO, not a student edge</small></a>
+</div>
+<h3 class="cat">1 · how z enters the actor</h3>
+<div class="catalog">
+<a href="fusion.html#001-00"><img src="assets/figures/runs/001-00.svg?v=2" alt=""><span><code>001-00</code></span><small>Hold z → concat → actor</small></a>
+<a href="fusion.html#002-00"><img src="assets/figures/runs/002-00.svg?v=2" alt=""><span><code>002-00</code></span><small>z → γ,β on proprio MLP</small></a>
+<a href="fusion.html#film_vis"><img src="assets/figures/runs/film_vis.svg?v=2" alt=""><span><code>film_vis</code></span><small>p FiLMs visual; concat z stays</small></a>
+<a href="fusion.html#film_cat"><img src="assets/figures/runs/film_cat.svg?v=2" alt=""><span><code>film_cat</code></span><small>concat z + FiLM first hidden</small></a>
+<a href="fusion.html#hyper_last"><img src="assets/figures/runs/hyper_last.svg?v=2" alt=""><span><code>hyper_last</code></span><small>z generates last actor weights</small></a>
+</div>
+<h3 class="cat">2 · visual source</h3>
+<div class="catalog">
+<a href="scandots.html#006-00"><img src="assets/figures/runs/006-00.svg?v=2" alt=""><span><code>006-00</code></span><small>teacher scandots 32 → actor</small></a>
+<a href="scandots.html#007"><img src="assets/figures/runs/007.svg?v=2" alt=""><span><code>007</code></span><small>linvel slot freeze-eval, then DAgger</small></a>
+</div>
+<h3 class="cat">3 · encoder band of §4.1</h3>
+<div class="catalog">
+<a href="encoder.html#008-00"><img src="assets/figures/runs/008-00.svg?v=2" alt=""><span><code>008-00</code></span><small>delayed CNN 32 concat on actor</small></a>
+<a href="encoder.html#008-01"><img src="assets/figures/runs/008-01.svg?v=2" alt=""><span><code>008-01</code></span><small>current CNN 32 concat on actor</small></a>
+<a href="encoder.html#009-00"><img src="assets/figures/runs/009-00.svg?v=2" alt=""><span><code>009-00</code></span><small>Flatten CNN, hold z on None-ticks</small></a>
+<a href="encoder.html#009-01"><img src="assets/figures/runs/009-01.svg?v=2" alt=""><span><code>009-01</code></span><small>CNN map pooled to 4×6</small></a>
+<a href="encoder.html#010-00"><img src="assets/figures/runs/010-00.svg?v=2" alt=""><span><code>010-00</code></span><small>step mix+GRU when the camera is silent</small></a>
+<a href="encoder.html#011-00"><img src="assets/figures/runs/011-00.svg?v=2" alt=""><span><code>011-00</code></span><small>mix p from the capture tick</small></a>
+</div>
+<h3 class="cat">4 · leftover concat</h3>
+<div class="catalog">
+<a href="leftover.html#012-00"><img src="assets/figures/runs/012-00.svg?v=2" alt=""><span><code>012-00</code></span><small>Estimator ← p 53</small></a>
+<a href="leftover.html#013-00"><img src="assets/figures/runs/013-00.svg?v=2" alt=""><span><code>013-00</code></span><small>Estimator ← cat(p, held z)</small></a>
+<a href="leftover.html#014-00"><img src="assets/figures/runs/014-00.svg?v=2" alt=""><span><code>014-00</code></span><small>teacher query 9-slot = pred9</small></a>
+<a href="leftover.html#015-00"><img src="assets/figures/runs/015-00.svg?v=2" alt=""><span><code>015-00</code></span><small>Estimator 6:8 ← 0</small></a>
+<a href="leftover.html#016-00"><img src="assets/figures/runs/016-00.svg?v=2" alt=""><span><code>016-00</code></span><small>mix ← cat(CNN 32, p 53, pred9)</small></a>
+<a href="leftover.html#017-00"><img src="assets/figures/runs/017-00.svg?v=2" alt=""><span><code>017-00</code></span><small>mix 6:8 ← pred yaw</small></a>
+<a href="leftover.html#018-00"><img src="assets/figures/runs/018-00.svg?v=2" alt=""><span><code>018-00</code></span><small>Estimator ← cat(p, z, pred9)</small></a>
+<a href="leftover.html#019-00"><img src="assets/figures/runs/019-00.svg?v=2" alt=""><span><code>019-00</code></span><small>mix ← cat(CNN 32, p, pred9, z)</small></a>
+</div>
+<h3 class="cat">5 · extra head / last layer</h3>
+<div class="catalog">
+<a href="heads.html#020-00"><img src="assets/figures/runs/020-00.svg?v=2" alt=""><span><code>020-00</code></span><small>CNN → CE head, actor ignores it</small></a>
+<a href="heads.html#020-01"><img src="assets/figures/runs/020-01.svg?v=2" alt=""><span><code>020-01</code></span><small>packed map residual on a</small></a>
+<a href="heads.html#021-00"><img src="assets/figures/runs/021-00.svg?v=2" alt=""><span><code>021-00</code></span><small>same-day flatten-hold, no MoE</small></a>
+<a href="heads.html#021-01"><img src="assets/figures/runs/021-01.svg?v=2" alt=""><span><code>021-01</code></span><small>foot contact indexes 5 last-layer experts</small></a>
+</div>
+</section>
 <section id="videos">
   <h2>Clips</h2>
   <p>
@@ -82,33 +127,11 @@
   </div>
 </section>
 
-<section id="q3">
-  <h2>3 · Encoder band · 008–011</h2>
-  <p>
-    Green band on the figure above. Control student is flatten-hold <code>009-00</code>.
-    Each box in the figure below is one edge already in Cheng §4.1, or Zhuang’s 50&nbsp;Hz GRU as GRU-step.
-  </p>
-  <figure class="arch">
-    <img src="assets/figures/arch_encoder.svg" alt="Encoder architecture: 008 extra-32 from the unused current depth slot, 009 Flatten versus 4×6 pool, 010 GRU-step on None-ticks, 011 capture-aligned proprio into mix.">
-  </figure>
-</section>
-
-<section>
-  <h2>What each edge closed</h2>
-  <ul>
-    <li><a href="fusion.html">1 fusion</a> — the 0.18 is not how <code>z</code> enters the actor. concat mixed 0.802, film_prop 0.797, hyper_last worse on every terrain.</li>
-    <li><a href="scandots.html">2 scandots</a> — the 0.18 is not missing current scandots. 006 hurdle 0.467. Privileged height. 007 DAgger after a frozen linvel swap: hurdle 0.690.</li>
-    <li><a href="#q3">3 encoder</a> — Cheng’s hold is enough. extra-32 ties gap. 4×6 and GRU-step drop gap by more than 0.26. CCC freeze. Architecture on this page.</li>
-    <li><a href="leftover.html">4 leftover</a> — Estimator can use held <code>z</code> versus proprio-only (013 vs 012). That is not a method versus <code>009-00</code>. Same claim as mark 1, different slot.</li>
-    <li><a href="heads.html">5 heatmap / MoE</a> — unused CE head does not move the gate; feeding the map in drops both. 021 has no mxd.</li>
-  </ul>
-</section>
-
 <footer>
   Cheng, X., Shi, K., Agarwal, A., and Pathak, D. Extreme Parkour with Legged Robots.
   ICRA 2024. Table&nbsp;2 p.9 (phase-1); Table&nbsp;3 (distillation); §4.1 (flatten-hold).
-  Numbers: critic-checked eval jsonl. Videos are simulation. 021-00 has no mxd yet.
+  Numbers: 2026-11-26 note, 2026-11-27 note, CCC freeze, critic-checked eval jsonl.
+  Videos are simulation. 021-00 has no mxd yet.
 </footer>
-
 </body>
 </html>

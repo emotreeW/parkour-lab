@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lab log of student DAgger rewirings on Cheng Extreme Parkour. Architecture by edge, every run 000–021.">
   <title>Mark 5 · Heatmap and contact MoE</title>
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -12,36 +13,50 @@
   <a href="index.html">Cheng student</a>
   <a href="fusion.html">1 fusion</a>
   <a href="scandots.html">2 scandots</a>
-  <a href="index.html#q3">3 encoder</a>
+  <a href="encoder.html">3 encoder</a>
   <a href="leftover.html">4 leftover</a>
   <a href="heads.html" class="on">5 heatmap / MoE</a>
 </nav>
-
 <section class="hero">
   <h1 class="publication-title">An extra head that the actor<br>does not read does not move the gate</h1>
   <div class="venue">mark 5 · 020-00, 020-01 · 021-00 training, no mxd</div>
 </section>
-
-<section>
-  <p class="takeaway">
-    A traversability heatmap trained with cross-entropy, width still 114,
-    leaves hurdle tied and drops gap 0.136.
-    Feeding that map into the observation drops both gates by about 0.2.
-    021 has no mxd. This page does not invent one.
-  </p>
+<section><p class="takeaway">A traversability heatmap trained with cross-entropy, width still 114, leaves hurdle tied and drops gap 0.136. Feeding that map into the observation drops both gates by about 0.2. 021 has no mxd. This page does not invent one.</p><figure class="arch"><img src="assets/figures/arch_heads.svg?v=2" alt="Mark 5 overview: heatmap head or contact last-layer MoE."></figure></section>
+<section class="runs">
+<article class="run" id="020-00">
+  <h3><code>020-00</code> · unused CE traversability head</h3>
   <figure class="arch">
-    <img src="assets/figures/arch_heads.svg" alt="Architecture: 020-00 unused CE head on the CNN, 020-01 a_map into actor obs, 021 five last-layer experts gated by foot contact.">
+    <img src="assets/figures/runs/020-00.svg?v=2" alt="020-00: CNN → CE head, actor ignores it">
   </figure>
-  <p>
-    Purple mark on
-    <a href="index.html">the figure</a>.
-    Frozen <code>009-00</code> is not overwritten.
-  </p>
+  <p class="closed">Versus same-day 009-00 hurdle 0.971831 / gap 0.920902: aux hurdle 0.975770 (n=283), gap 0.785071 (n=555). Hurdle tie, gap −0.136. A map the policy never reads still hurts the shared CNN.</p>
+</article>
+
+<article class="run" id="020-01">
+  <h3><code>020-01</code> · a = backbone + a_map</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/020-01.svg?v=2" alt="020-01: packed map residual on a">
+  </figure>
+  <p class="closed">amap hurdle 0.783566 (n=266), gap 0.719475 (n=468). Both gates drop about 0.2 versus 009-00 and versus unused-head 020-00. Feeding the map in is worse than ignoring it. Heatmap closed.</p>
+</article>
+
+<article class="run" id="021-00">
+  <h3><code>021-00</code> · same-day flatten-hold DAgger (running)</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/021-00.svg?v=2" alt="021-00: same-day flatten-hold, no MoE">
+  </figure>
+  <p class="closed">021-00-flatten_sameday is the old-lock control. No hurdle/gap mxd yet. This page does not invent one.</p>
+</article>
+
+<article class="run" id="021-01">
+  <h3><code>021-01</code> · contact last-layer MoE (not started)</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/021-01.svg?v=2" alt="021-01: foot contact indexes 5 last-layer experts">
+  </figure>
+  <p class="closed">021-01-contact_moe has no mxd. New identity auto-REJECTS another Cheng last-layer lock. 021 may finish under the old lock only.</p>
+</article>
+
 </section>
 
-<footer>
-  020: critic-checked heatmap jsonl versus same-day 009-00.
-  021: lock text only. cheng_eval_contact_moe.jsonl is still missing.
-</footer>
+<footer>020: cheng_eval_heatmap.jsonl versus same-day 009-00. 021: lock text only. cheng_eval_contact_moe.jsonl is still missing.</footer>
 </body>
 </html>

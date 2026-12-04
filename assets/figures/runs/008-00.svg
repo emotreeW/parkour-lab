@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 200" role="img">
+<title>008-00 · extra-32 from the delayed depth slot</title>
+<style>
+    .t { font-family: "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .box { fill: #f6f6f6; stroke: #363636; stroke-width: 1.35; }
+    .hot { fill: #fff; stroke-width: 2.1; }
+    .ttl { font-size: 13px; font-weight: 700; fill: #222; }
+    .sub { font-size: 11px; fill: #555; }
+    .tiny { font-size: 10.5px; fill: #666; }
+    .arr { stroke: #363636; stroke-width: 1.5; fill: none; marker-end: url(#ar); }
+  </style>
+<defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#363636"/>
+    </marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f6b3a"/>
+    </marker>
+  </defs>
+<text x="460" y="22" text-anchor="middle" class="t ttl" font-size="15">008-00 · extra-32 from the delayed depth slot</text>
+<rect class="hot" stroke="#2f6b3a" x="16" y="36" width="128" height="70" rx="6"/>
+<text x="80" y="64" text-anchor="middle" class="t ttl">Depth</text>
+<text x="80" y="84" text-anchor="middle" class="t sub">58×87</text>
+<path class="arr" d="M 144 71 L 162 71"/>
+<rect class="box"  x="162" y="36" width="128" height="70" rx="6"/>
+<text x="226" y="64" text-anchor="middle" class="t ttl">CNN</text>
+<text x="226" y="84" text-anchor="middle" class="t sub">z_cnn 32</text>
+<path class="arr" d="M 290 71 L 308 71"/>
+<rect class="box"  x="308" y="36" width="128" height="70" rx="6"/>
+<text x="372" y="64" text-anchor="middle" class="t ttl">mix+GRU</text>
+<text x="372" y="84" text-anchor="middle" class="t sub">z 32</text>
+<path class="arr" d="M 436 71 L 454 71"/>
+<rect class="box"  x="454" y="36" width="128" height="70" rx="6"/>
+<text x="518" y="64" text-anchor="middle" class="t ttl">Hold z</text>
+<text x="518" y="84" text-anchor="middle" class="t sub">None-ticks</text>
+<path class="arr" d="M 582 71 L 600 71"/>
+<rect class="hot" stroke="#2f6b3a" x="600" y="36" width="128" height="70" rx="6"/>
+<text x="664" y="64" text-anchor="middle" class="t ttl">Actor</text>
+<text x="664" y="84" text-anchor="middle" class="t sub">Linear 146</text>
+<path class="arr" d="M 728 71 L 746 71"/>
+<rect class="box"  x="746" y="36" width="128" height="70" rx="6"/>
+<text x="810" y="64" text-anchor="middle" class="t ttl">a</text>
+<text x="810" y="84" text-anchor="middle" class="t sub">12 joints</text>
+<text x="16" y="188" class="t tiny">CNN on [:, −2] fills a named 32-col actor slot. Control for 008-01, not 009-00.</text>
+</svg>

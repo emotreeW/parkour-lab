@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lab log of student DAgger rewirings on Cheng Extreme Parkour. Architecture by edge, every run 000–021.">
   <title>Mark 1 · How z enters the actor</title>
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -12,35 +13,58 @@
   <a href="index.html">Cheng student</a>
   <a href="fusion.html" class="on">1 fusion</a>
   <a href="scandots.html">2 scandots</a>
-  <a href="index.html#q3">3 encoder</a>
+  <a href="encoder.html">3 encoder</a>
   <a href="leftover.html">4 leftover</a>
   <a href="heads.html">5 heatmap / MoE</a>
 </nav>
-
 <section class="hero">
   <h1 class="publication-title">The 0.18 is not how <code>z</code><br>enters the actor</h1>
   <div class="venue">mark 1 · 001-00, 002-00, film_vis, film_cat, hyper_last · 26 Nov</div>
 </section>
-
-<section>
-  <p class="takeaway">
-    Teacher mixed 0.984, concat student <code>001-00</code> mixed 0.802.
-    That 0.18 is about ten times the gap between concat, FiLM, and hypernet.
-    Changing this edge does not close it.
-  </p>
+<section><p class="takeaway">Teacher mixed 0.984, concat student <code>001-00</code> mixed 0.802. That 0.18 is about ten times the gap between concat, FiLM, and hypernet. Changing this edge does not close it.</p><figure class="arch"><img src="assets/figures/arch_fusion.svg?v=2" alt="Mark 1 overview: five wirings on the held-z to actor edge."></figure></section>
+<section class="runs">
+<article class="run" id="001-00">
+  <h3><code>001-00</code> · concat z into the actor</h3>
   <figure class="arch">
-    <img src="assets/figures/arch_fusion.svg" alt="Architecture of the hold-z to actor edge: 001-00 concat, 002-00 film_prop, film_vis, film_cat, hyper_last.">
+    <img src="assets/figures/runs/001-00.svg?v=2" alt="001-00: Hold z → concat → actor">
   </figure>
-  <p>
-    Blue mark on
-    <a href="index.html">the Cheng-student figure</a>.
-    <code>002-00</code> is film_prop.
-    film_vis / film_cat / hyper_last were not separate <code>003-00</code>–<code>005-00</code> folders.
-  </p>
+  <p class="closed">Teacher mixed 0.984, this student mixed 0.802 (hurdle 0.783, gap 0.788). The 0.18 is about ten times the gap between concat, FiLM, and hypernet. This is Cheng’s own concat, logged as <code>001-00</code>.</p>
+</article>
+
+<article class="run" id="002-00">
+  <h3><code>002-00</code> · film_prop: z FiLMs the joint MLP</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/002-00.svg?v=2" alt="002-00: z → γ,β on proprio MLP">
+  </figure>
+  <p class="closed">film_prop mixed 0.797, hurdle 0.772, gap 0.783. Tied with concat on mixed. A method “FiLM instead of concat” does not have a number.</p>
+</article>
+
+<article class="run" id="film_vis">
+  <h3><code>film_vis</code> · p FiLMs visual features (no 003-00 folder)</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/film_vis.svg?v=2" alt="film_vis: p FiLMs visual; concat z stays">
+  </figure>
+  <p class="closed">film_vis mixed 0.806, gap 0.877 (re-eval gap about 0.88–0.91). Mixed still about 0.80. REAL eq. (2) analogue at the actor, not a method.</p>
+</article>
+
+<article class="run" id="film_cat">
+  <h3><code>film_cat</code> · concat z and FiLM the first hidden (no 004-00 folder)</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/film_cat.svg?v=2" alt="film_cat: concat z + FiLM first hidden">
+  </figure>
+  <p class="closed">film_cat mixed 0.776, hurdle 0.856, gap 0.869, ramps 0.796. Ramps do not recover concat’s 0.84–0.86. Logged as film_cat, not 004-00.</p>
+</article>
+
+<article class="run" id="hyper_last">
+  <h3><code>hyper_last</code> · z writes the last actor W (no 005-00 folder)</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/hyper_last.svg?v=2" alt="hyper_last: z generates last actor weights">
+  </figure>
+  <p class="closed">hyper_last mixed 0.655, hurdle 0.707, gap 0.709. Worse than concat on every terrain. Logged as hyper_last, not 005-00.</p>
+</article>
+
 </section>
 
-<footer>
-  Numbers: 26 Nov note and critic-checked eval. Frozen teacher 000-00.
-</footer>
+<footer>Numbers: 26 Nov note and critic-checked eval. Frozen teacher 000-00.</footer>
 </body>
 </html>

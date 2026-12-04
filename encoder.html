@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lab log of student DAgger rewirings on Cheng Extreme Parkour. Architecture by edge, every run 000–021.">
+  <title>Mark 3 · Encoder band · 008–011</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="site">
+  <a href="index.html">Cheng student</a>
+  <a href="fusion.html">1 fusion</a>
+  <a href="scandots.html">2 scandots</a>
+  <a href="encoder.html" class="on">3 encoder</a>
+  <a href="leftover.html">4 leftover</a>
+  <a href="heads.html">5 heatmap / MoE</a>
+</nav>
+<section class="hero">
+  <h1 class="publication-title">Cheng’s hold is enough</h1>
+  <div class="venue">mark 3 · 008 extra-32, 009 Flatten vs 4×6, 010 GRU-step, 011 capture-mix</div>
+</section>
+<section><p class="takeaway">Control student is flatten-hold <code>009-00</code>. Each row below changes one edge already in Cheng §4.1, or Zhuang’s 50&nbsp;Hz GRU as GRU-step. extra-32 ties gap. 4×6 and GRU-step drop gap by more than 0.26. CCC freeze is 008–010. 011 is the same band, a different mix tick.</p><figure class="arch"><img src="assets/figures/arch_encoder.svg?v=2" alt="Mark 3 overview: encoder band of flatten-hold."></figure></section>
+<section class="runs">
+<article class="run" id="008-00">
+  <h3><code>008-00</code> · extra-32 from the delayed depth slot</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/008-00.svg?v=2" alt="008-00: delayed CNN 32 concat on actor">
+  </figure>
+  <p class="closed">Delayed extra-32 mixed 0.728, hurdle 0.779, gap 0.826. Same width as 008-01. Stop is 008-01 versus this row, not versus 009-00.</p>
+</article>
+
+<article class="run" id="008-01">
+  <h3><code>008-01</code> · extra-32 from the current depth slot</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/008-01.svg?v=2" alt="008-01: current CNN 32 concat on actor">
+  </figure>
+  <p class="closed">Current extra-32 mixed 0.861, hurdle 0.892, gap 0.817 versus delayed 0.779 / 0.826. Gap Δ −0.009, a tie. Time slot closed. CCC freeze.</p>
+</article>
+
+<article class="run" id="009-00">
+  <h3><code>009-00</code> · flatten-hold control student</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/009-00.svg?v=2" alt="009-00: Flatten CNN, hold z on None-ticks">
+  </figure>
+  <p class="closed">Same-day flatten mixed 0.932, hurdle 0.967±0.119 (n=285), gap 0.940±0.171 (n=484). Sits on Cheng Table 3, not Table 2. Control for 009-01, 010, 011, 020. Do not overwrite.</p>
+</article>
+
+<article class="run" id="009-01">
+  <h3><code>009-01</code> · 4×6 AdaptiveAvgPool before the GRU</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/009-01.svg?v=2" alt="009-01: CNN map pooled to 4×6">
+  </figure>
+  <p class="closed">pool4×6 mixed 0.889, hurdle 0.975, gap 0.675 versus same-day 009-00 gap 0.940 (Δ −0.265). Spatial collapse drops gap. CCC freeze.</p>
+</article>
+
+<article class="run" id="010-00">
+  <h3><code>010-00</code> · GRU-step on None-ticks</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/010-00.svg?v=2" alt="010-00: step mix+GRU when the camera is silent">
+  </figure>
+  <p class="closed">GRU-step mixed 0.821, hurdle 0.965, gap 0.671 versus same-day hold gap 0.932 (Δ −0.261). Cheng §4.1 hold is enough. Not Zhuang’s 50 Hz policy GRU. CCC freeze.</p>
+</article>
+
+<article class="run" id="011-00">
+  <h3><code>011-00</code> · capture-tick proprio into mix</h3>
+  <figure class="arch">
+    <img src="assets/figures/runs/011-00.svg?v=2" alt="011-00: mix p from the capture tick">
+  </figure>
+  <p class="closed">Capture-mix mixed 0.915, hurdle 0.943, gap 0.850 versus same-day current-mix 009-00 mixed 0.940, hurdle 0.966, gap 0.920. Both gates down. Cheng’s current proprioception into mix is enough.</p>
+</article>
+
+</section>
+
+<footer>008: cheng_eval.jsonl 28 Nov. 009/010: collapse and grustep jsonl 29 Nov. 011: cheng_eval_capturemix.jsonl, critic-checked.</footer>
+</body>
+</html>
