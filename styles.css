@@ -19,6 +19,27 @@ section, .hero, footer {
   margin: 0 auto;
   padding: 0 1.25rem;
 }
+h2 { scroll-margin-top: 1.2rem; }
+.where {
+  max-width: 1000px;
+  margin: 0.4rem auto 0.4rem;
+  padding: 0 1rem;
+}
+.where img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  background: #fff;
+}
+.jump {
+  max-width: 1000px;
+  margin: 0 auto 1.4rem;
+  padding: 0 1.25rem;
+  text-align: center;
+  font-size: 0.92rem;
+}
 .hero {
   padding-top: 2.6rem;
   padding-bottom: 0.2rem;

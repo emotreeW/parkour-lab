@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-labelledby="where-title where-desc">
+  <title id="where-title">Five edges we changed on Cheng’s flatten-hold student</title>
+  <desc id="where-desc">Gray boxes are the published student. Numbered marks are the only wires the runs below touch.</desc>
+  <style>
+    .t { font-family: "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .box { fill: #f6f6f6; stroke: #363636; stroke-width: 1.4; }
+    .box-out { fill: #fff; stroke: #363636; stroke-width: 1.4; }
+    .frozen { fill: #ececec; stroke: #8a8a8a; stroke-width: 1.2; stroke-dasharray: 5 3; }
+    .enc { fill: #eef6ee; stroke: #2f6b3a; stroke-width: 1.6; }
+    .ttl { font-size: 13.5px; font-weight: 700; fill: #222; }
+    .sub { font-size: 11px; fill: #555; }
+    .tiny { font-size: 10px; fill: #666; }
+    .lab { font-size: 12.5px; fill: #222; }
+    .arr { stroke: #363636; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .arr-d { stroke-width: 1.5; fill: none; stroke-dasharray: 5 3; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#363636"/>
+    </marker>
+  </defs>
+
+  <text x="500" y="28" text-anchor="middle" class="t ttl" font-size="16">Cheng flatten-hold student. Numbered marks = the edge that row actually changed.</text>
+  <text x="500" y="48" text-anchor="middle" class="t tiny">Gray dashed = frozen teacher. Green band = encoder (CNN 10 Hz, GRU, hold). Actor is 50 Hz.</text>
+
+  <!-- teacher -->
+  <rect class="frozen" x="28" y="64" width="200" height="72" rx="6"/>
+  <text x="128" y="88" text-anchor="middle" class="t ttl">Teacher 000-00</text>
+  <text x="128" y="106" text-anchor="middle" class="t sub">scandots PPO, frozen</text>
+  <text x="128" y="122" text-anchor="middle" class="t tiny">mixed 0.984 · Table 2 band</text>
+
+  <!-- dashed 006 -->
+  <path class="arr-d" stroke="#9b2c2c" d="M 228 100 C 520 100, 720 100, 755 168"/>
+  <a href="#q2">
+    <circle cx="560" cy="88" r="12" fill="#9b2c2c"/>
+    <text x="560" y="93" text-anchor="middle" class="t" fill="#fff" font-size="12" font-weight="700">2</text>
+  </a>
+  <text x="640" y="80" class="t tiny" fill="#9b2c2c">006: actor reads teacher scandots 32</text>
+  <text x="640" y="94" class="t tiny" fill="#9b2c2c">instead of CNN z  (privileged, not a method)</text>
+
+  <!-- encoder band -->
+  <rect class="enc" x="158" y="148" width="500" height="132" rx="10"/>
+  <text x="198" y="168" class="t tiny" fill="#2f6b3a" font-weight="700">encoder · 10 Hz</text>
+  <a href="#q3">
+    <circle cx="176" cy="158" r="12" fill="#2f6b3a"/>
+    <text x="176" y="163" text-anchor="middle" class="t" fill="#fff" font-size="12" font-weight="700">3</text>
+  </a>
+
+  <!-- depth -->
+  <rect class="box" x="28" y="178" width="118" height="86" rx="6"/>
+  <text x="87" y="208" text-anchor="middle" class="t ttl">Depth D_t</text>
+  <text x="87" y="226" text-anchor="middle" class="t sub">58 × 87</text>
+  <text x="87" y="242" text-anchor="middle" class="t tiny">front camera</text>
+
+  <!-- cnn -->
+  <rect class="box" x="172" y="178" width="140" height="86" rx="6"/>
+  <text x="242" y="204" text-anchor="middle" class="t ttl">CNN</text>
+  <text x="242" y="222" text-anchor="middle" class="t sub">z_cnn in R^32</text>
+  <text x="242" y="238" text-anchor="middle" class="t tiny">reads [:, −2]</text>
+  <text x="242" y="252" text-anchor="middle" class="t tiny">3: 4×6 pool · extra-32</text>
+
+  <!-- gru -->
+  <rect class="box" x="338" y="178" width="148" height="86" rx="6"/>
+  <text x="412" y="204" text-anchor="middle" class="t ttl">mix + GRU</text>
+  <text x="412" y="222" text-anchor="middle" class="t sub">z in R^32</text>
+  <text x="412" y="238" text-anchor="middle" class="t tiny">cat(z_cnn, p in R^53)</text>
+  <text x="412" y="252" text-anchor="middle" class="t tiny">3: GRU-step · 4: mix←pred9</text>
+
+  <!-- hold -->
+  <rect class="box" x="512" y="178" width="128" height="86" rx="6"/>
+  <text x="576" y="208" text-anchor="middle" class="t ttl">Hold z</text>
+  <text x="576" y="226" text-anchor="middle" class="t sub">None-ticks copy</text>
+  <text x="576" y="244" text-anchor="middle" class="t tiny">z_t ← z_{t−1}</text>
+
+  <!-- actor -->
+  <rect class="box" x="678" y="178" width="168" height="86" rx="6"/>
+  <text x="762" y="204" text-anchor="middle" class="t ttl">Actor</text>
+  <text x="762" y="222" text-anchor="middle" class="t sub">50 Hz · Linear 114</text>
+  <text x="762" y="238" text-anchor="middle" class="t tiny">53 + 32 + 9 + 20</text>
+  <text x="762" y="252" text-anchor="middle" class="t tiny">1: how z enters · 5: last layer</text>
+  <a href="#q1">
+    <circle cx="670" cy="205" r="12" fill="#1d4e89"/>
+    <text x="670" y="210" text-anchor="middle" class="t" fill="#fff" font-size="12" font-weight="700">1</text>
+  </a>
+  <a href="#q5">
+    <circle cx="854" cy="168" r="12" fill="#5c2d91"/>
+    <text x="854" y="173" text-anchor="middle" class="t" fill="#fff" font-size="12" font-weight="700">5</text>
+  </a>
+
+  <!-- action -->
+  <rect class="box-out" x="872" y="178" width="100" height="86" rx="6"/>
+  <text x="922" y="214" text-anchor="middle" class="t ttl">a_t</text>
+  <text x="922" y="234" text-anchor="middle" class="t sub">12 joints</text>
+
+  <!-- arrows main -->
+  <path class="arr" d="M 146 221 L 170 221"/>
+  <path class="arr" d="M 312 221 L 336 221"/>
+  <path class="arr" d="M 486 221 L 510 221"/>
+  <path class="arr" d="M 640 221 L 676 221"/>
+  <path class="arr" d="M 846 221 L 870 221"/>
+
+  <!-- proprio -->
+  <rect class="box" x="28" y="330" width="118" height="64" rx="6"/>
+  <text x="87" y="356" text-anchor="middle" class="t ttl">p · 53</text>
+  <text x="87" y="374" text-anchor="middle" class="t tiny">IMU, joints, contact</text>
+  <path class="arr" d="M 146 350 C 240 350, 300 280, 338 250"/>
+  <path class="arr" d="M 146 370 C 400 420, 640 280, 678 250"/>
+  <text x="210" y="338" class="t tiny">into mix</text>
+  <text x="430" y="400" class="t tiny">into actor (always)</text>
+
+  <!-- estimator -->
+  <rect class="box" x="338" y="330" width="148" height="64" rx="6"/>
+  <text x="412" y="356" text-anchor="middle" class="t ttl">Estimator</text>
+  <text x="412" y="374" text-anchor="middle" class="t tiny">pred9 · actor 9-slot</text>
+  <a href="#q4">
+    <circle cx="330" cy="348" r="12" fill="#8a5a12"/>
+    <text x="330" y="353" text-anchor="middle" class="t" fill="#fff" font-size="12" font-weight="700">4</text>
+  </a>
+  <path class="arr-d" stroke="#8a5a12" d="M 412 264 L 412 328"/>
+  <path class="arr-d" stroke="#8a5a12" d="M 486 362 C 580 362, 640 300, 678 250"/>
+  <text x="430" y="300" class="t tiny" fill="#8a5a12">4: 013 z→Estimator · 016 pred9→mix</text>
+
+  <!-- legend -->
+  <line x1="28" y1="430" x2="972" y2="430" stroke="#dbdbdb"/>
+  <a href="#q1">
+    <circle cx="40" cy="456" r="10" fill="#1d4e89"/>
+    <text x="40" y="460" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">1</text>
+    <text x="58" y="460" class="t lab">001 / FiLM / hyper — how z enters the actor (concat, scale-shift, or last-layer W).</text>
+  </a>
+  <a href="#q2">
+    <circle cx="40" cy="484" r="10" fill="#9b2c2c"/>
+    <text x="40" y="488" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">2</text>
+    <text x="58" y="488" class="t lab">006 — visual source. Actor gets teacher scandots 32, not CNN z. Privileged height.</text>
+  </a>
+  <a href="#q3">
+    <circle cx="40" cy="512" r="10" fill="#2f6b3a"/>
+    <text x="40" y="516" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">3</text>
+    <text x="58" y="516" class="t lab">008–011 — one encoder edge: current CNN slot, Flatten vs 4×6, hold vs GRU-step.</text>
+  </a>
+  <a href="#q4">
+    <circle cx="40" cy="540" r="10" fill="#8a5a12"/>
+    <text x="40" y="544" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">4</text>
+    <text x="58" y="544" class="t lab">012–019 — leftover concat of detached z / pred9 into Estimator or mix. Not a method.</text>
+  </a>
+  <a href="#q5">
+    <circle cx="40" cy="568" r="10" fill="#5c2d91"/>
+    <text x="40" y="572" text-anchor="middle" class="t" fill="#fff" font-size="11" font-weight="700">5</text>
+    <text x="58" y="572" class="t lab">020 heatmap head / 021 contact MoE on the last actor layer. 021 still training.</text>
+  </a>
+</svg>
